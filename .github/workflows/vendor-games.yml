@@ -23,20 +23,25 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Copy the upstream builds into games/
+      - name: Vendor the games
         shell: bash
         run: |
           set -uo pipefail
           SRC=/tmp/upstream
+          TABLE=.github/vendor/sources.txt
           LOG=games/_vendor-log.txt
           mkdir -p "$SRC" games
           echo "vendor run $(date -u +%FT%TZ)" > "$LOG"
 
-          get() { # slug owner/repo sha
+          # games that did not hold up: remove them and their folders
+          for old in hexgl tron-3d super-mario skifree astray retro-racer loopy; do
+            if [ -d "games/$old" ]; then rm -rf "games/$old"; echo "drop  $old" >> "$LOG"; fi
+          done
+
+          get() { # slug repo sha
             local slug="$1" repo="$2" sha="$3"
             if [ -f "games/$slug/SOURCE.md" ]; then
-              echo "skip  $slug (already vendored)" >> "$LOG"
-              return 0
+              echo "skip  $slug (already vendored)" >> "$LOG"; return 0
             fi
             mkdir -p "$SRC/$slug"
             if curl -fsSL --retry 3 "https://codeload.github.com/$repo/tar.gz/$sha" \
@@ -45,121 +50,143 @@ jobs:
               cp -a "$SRC/$slug/." "games/$slug/"
               echo "ok    $slug $repo@$sha" >> "$LOG"
             else
-              echo "FAIL  $slug $repo@$sha" >> "$LOG"
-              return 1
+              echo "FAIL  $slug $repo@$sha" >> "$LOG"; return 1
             fi
           }
 
-          credit() { # slug title owner/repo sha license
-            local slug="$1" title="$2" repo="$3" sha="$4" lic="$5"
+          credit() { # slug title repo sha license
             {
-              echo "# $title"
+              echo "# $2"
               echo
-              echo "Vendored, unmodified, from https://github.com/$repo at commit $sha."
+              echo "Vendored from https://github.com/$3 at commit $4."
               echo
-              echo "License: $lic — the full text ships in this folder as LICENSE, and the"
-              echo "upstream project keeps the authoritative copy at the commit above."
+              echo "License: $5 — the upstream licence ships in this folder and the"
+              echo "authoritative copy lives at the commit above."
               echo
               echo "Served as-is as part of the Those Who Study arcade."
-            } > "games/$slug/SOURCE.md"
+            } > "games/$1/SOURCE.md"
           }
 
-          get prince-of-persia oklemenz/PrinceJS ea1a97a763ac78fee5b35129e2841ef31531328e
-          rm -rf games/prince-of-persia/converter games/prince-of-persia/package-lock.json \
-                 games/prince-of-persia/eslint.config.js games/prince-of-persia/.prettierrc.yml \
-                 games/prince-of-persia/.prettierignore
-          credit prince-of-persia "Prince of Persia (PrinceJS)" oklemenz/PrinceJS ea1a97a763ac78fee5b35129e2841ef31531328e "Public domain (Unlicense)"
+          while IFS='|' read -r slug repo sha lic emoji title desc cat; do
+            case "$slug" in ''|'#'*) continue ;; esac
+            get "$slug" "$repo" "$sha"
+            case "$slug" in
+              mahjong)
+                # the web build lives in GreenMahjong/www
+                rm -rf "games/$slug"; mkdir -p "games/$slug"
+                cp -a "$SRC/$slug/GreenMahjong/www/." "games/$slug/"
+                cp "$SRC/$slug/GreenMahjong/COPYING" "games/$slug/COPYING"
+                rm -rf "games/$slug/firefox" "games/$slug/greenmahjong-ios.png" \
+                       "games/$slug/greenmahjong.webapp" "games/$slug/config.xml" ;;
+              clumsy-bird)
+                rm -rf games/clumsy-bird/Gruntfile.js games/clumsy-bird/Procfile \
+                       games/clumsy-bird/app.json games/clumsy-bird/README.md \
+                       games/clumsy-bird/CUSTOMIZING.md games/clumsy-bird/package.json ;;
+              dino-runner)
+                rm -rf games/dino-runner/README.md ;;
+              space-invaders)
+                rm -rf games/space-invaders/README.md games/space-invaders/indexOpt.html ;;
+              tetris)
+                rm -rf games/tetris/src games/tetris/bower.json games/tetris/package.json \
+                       games/tetris/package-lock.json games/tetris/gulpfile.js \
+                       games/tetris/demo.html games/tetris/README.md games/tetris/Copyright \
+                       games/tetris/dist/blockrain.zip games/tetris/dist/README.md
+                [ -f games/tetris/index.html ] && mv games/tetris/index.html games/tetris/site.html
+                cat > games/tetris/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width,initial-scale=1">
+          <title>Tetris</title>
+          <link rel="stylesheet" href="dist/blockrain.css">
+          <style>
+            html,body{height:100%;margin:0;background:#1c1c1f;font-family:system-ui,sans-serif;overflow:hidden}
+            #stage{height:100%;display:flex;align-items:center;justify-content:center}
+            #game{width:min(92vw,420px);height:min(88vh,760px)}
+          </style>
+          </head>
+          <body>
+          <div id="stage"><div id="game"></div></div>
+          <script src="assets/js/jquery-1.11.1.min.js"></script>
+          <script src="dist/blockrain.jquery.min.js"></script>
+          <script>
+            $('#game').blockrain({ theme: 'candy', speed: 22, autoplay: false });
+          </script>
+          </body>
+          </html>
+          HTML
+                echo "ok    tetris player page written" >> "$LOG" ;;
+              mykonos)
+                rm -rf games/mykonos/README.md games/mykonos/mykonos_voxel_builder_prompt.md \
+                       games/mykonos/netlify.toml games/mykonos/netlify-build.mjs \
+                       "games/mykonos/full city.png" "games/mykonos/asets reference.png" ;;
+            esac
+            credit "$slug" "$title" "$repo" "$sha" "$lic"
+          done < "$TABLE"
 
-          get hexgl BKcore/HexGL 6addc95a2fce3bf05f4d751823cc054c61a16d68
-          rm -rf games/hexgl/textures.full games/hexgl/replays games/hexgl/package.zip
-          credit hexgl "HexGL" BKcore/HexGL 6addc95a2fce3bf05f4d751823cc054c61a16d68 "MIT"
+      - name: Fit the pages that need it to the screen
+        shell: bash
+        run: |
+          set -uo pipefail
+          python3 - <<'PY'
+          import io, os
 
-          get pacman masonicGIT/pacman 7407174c1d6a38be8cd230577489e39e0873145b
-          rm -rf games/pacman/doc games/pacman/promo games/pacman/mapgen \
-                 games/pacman/next.config.js games/pacman/package.json games/pacman/package-lock.json \
-                 games/pacman/build.sh games/pacman/.eslintrc.json games/pacman/BACKLOG \
-                 games/pacman/issues games/pacman/index.htm.bak games/pacman/index.html.bak
-          credit pacman "Pac-Man (masonicGIT)" masonicGIT/pacman 7407174c1d6a38be8cd230577489e39e0873145b "GPL-3.0"
+          dino = 'games/dino-runner/index.html'
+          if os.path.exists(dino):
+              s = io.open(dino, encoding='utf-8').read()
+              if 'runner-container{position:absolute' not in s:
+                  s = s.replace('<link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet">', '')
+                  css = '''<style>
+            html,body{background:#f7f7f7;overflow:hidden}
+            #main-content{display:none!important}
+            .offline .interstitial-wrapper{padding:0;margin:0;max-width:none;height:100%}
+            .offline .runner-container{position:absolute;left:50%;top:50%;margin:0;width:600px;max-width:none;transform:translate(-50%,-50%) scale(1.9);transform-origin:center center}
+            .offline .runner-canvas{max-width:none}
+            #messageBox{position:absolute;left:0;right:0;bottom:10%;text-align:center;z-index:5;font-family:system-ui,sans-serif;color:#535353}
+            #messageBox h1{font-size:20px;font-weight:600}
+          </style>
+          </head>'''
+                  s = s.replace('</head>', css, 1)
+                  io.open(dino, 'w', encoding='utf-8').write(s)
+                  print('patched dino-runner')
+          PY
 
-          get retro-racer jakesgordon/javascript-racer 3e8a060b5900755db27f899612a74a77427c853e
-          rm -rf games/retro-racer/Rakefile
-          credit retro-racer "JavaScript Racer" jakesgordon/javascript-racer 3e8a060b5900755db27f899612a74a77427c853e "MIT"
-
-          get breakout jakesgordon/javascript-breakout eed59e2affa9423b93d2ac8ff93061bb88b33284
-          rm -rf games/breakout/packaged
-          credit breakout "JavaScript Breakout" jakesgordon/javascript-breakout eed59e2affa9423b93d2ac8ff93061bb88b33284 "MIT"
-
-          get astray wwwtyro/astray d3c4f61f2cbbe35752fbfa205f85a41d7f9fe0f0
-          credit astray "Astray" wwwtyro/astray d3c4f61f2cbbe35752fbfa205f85a41d7f9fe0f0 "Public domain (Unlicense)"
-
-          get skifree basicallydan/skifree.js a812f944f7420ab53374b6b983ef3eb54f8a26ce
-          rm -rf games/skifree/test
-          find games/skifree -name '*.psd' -delete
-          credit skifree "SkiFree.js" basicallydan/skifree.js a812f944f7420ab53374b6b983ef3eb54f8a26ce "MIT"
-
-          get loopy ncase/loopy 2d8e13f0a006f4024f27ad1712d7f9c2c1ad7cd9
-          rm -rf games/loopy/social games/loopy/v1
-          credit loopy "Loopy" ncase/loopy 2d8e13f0a006f4024f27ad1712d7f9c2c1ad7cd9 "CC0-1.0"
-
-          get super-mario robertkleffner/mariohtml5 1dcf623d5b3829e6a2efea93c387e81b1a3c6864
-          if [ -f games/super-mario/main.html ] && [ ! -f games/super-mario/index.html ]; then
-            cp games/super-mario/main.html games/super-mario/index.html
-          fi
-          if curl -fsSL --retry 3 https://code.jquery.com/jquery-1.4.2.min.js -o games/super-mario/jquery.min.js; then
-            sed -i 's#https://ajax.googleapis.com/ajax/libs/jquery/1.4.2/jquery.min.js#jquery.min.js#' games/super-mario/index.html
-            echo "ok    super-mario jquery vendored locally" >> "$LOG"
-          else
-            echo "warn  super-mario jquery CDN fallback left in place" >> "$LOG"
-          fi
-          credit super-mario "Mario HTML5" robertkleffner/mariohtml5 1dcf623d5b3829e6a2efea93c387e81b1a3c6864 "Public domain (Unlicense)"
-
-          get tron-3d dpren/WebGL-Tron 7d4faa2cfa7152186924484d5bd191778babdff0
-          rm -rf games/tron-3d/webserver.sh
-          credit tron-3d "WebGL Tron" dpren/WebGL-Tron 7d4faa2cfa7152186924484d5bd191778babdff0 "MIT"
-
-      - name: List the new games on the arcade page
+      - name: Update the arcade page
         shell: bash
         run: |
           set -uo pipefail
           python3 - <<'PY'
           import io
 
+          NL = chr(10)
           path = 'index.html'
+          table = [l.strip().split('|') for l in io.open('.github/vendor/sources.txt', encoding='utf-8')
+                   if l.strip() and not l.strip().startswith('#')]
           s = io.open(path, encoding='utf-8').read()
 
-          if 'games/prince-of-persia/' in s:
+          if 'games/%s/' % table[0][0] in s:
               print('arcade grid already lists the new games')
               raise SystemExit
 
-          rows = [
-              ("games/prince-of-persia/", "🏰", "Prince of Persia", "The 1989 classic rebuilt in JavaScript: swordfights, spikes and 60 minutes to escape the dungeon."),
-              ("games/hexgl/", "🏎️", "HexGL", "Anti-gravity racing at 400 km/h around neon tracks — a Three.js racer by BKcore."),
-              ("games/pacman/", "👻", "Pac-Man", "The maze, the ghosts and the power pellets. Faithful arcade chase with fruit bonuses."),
-              ("games/retro-racer/", "🏁", "Retro Racer", "Pseudo-3D outrun racing: hills, curves and traffic. Arrows to drive, full speed to the horizon."),
-              ("games/breakout/", "🧱", "Breakout", "Paddle, ball, bricks. Jake Gordon's polished take on the arcade original."),
-              ("games/astray/", "🌀", "Astray", "A 3D maze in WebGL — find the exit before the walls close in on you."),
-              ("games/skifree/", "⛷️", "SkiFree", "The Windows classic: dodge trees, rocks and that yeti on the mountain."),
-              ("games/loopy/", "🔁", "Loopy", "Nicky Case's hand-drawn systems puzzle — draw loops, watch the feedback settle, find balance."),
-              ("games/super-mario/", "🍄", "Super Mario", "World 1-1 in the browser: goombas, pipes, question blocks and one determined plumber."),
-              ("games/tron-3d/", "🏍️", "Tron 3D", "Light cycles on a glowing WebGL grid — cut your rival off before they cut you off."),
-          ]
-          block = ''.join('["%s","%s","%s","%s","s"],\n' % r for r in rows)
+          drop = ['hexgl', 'tron-3d', 'super-mario', 'skifree', 'astray', 'retro-racer', 'loopy']
+          s = NL.join(l for l in s.splitlines() if not any(('["games/%s/"' % d) in l for d in drop))
 
-          if 'const DATA=[\n' not in s:
+          rows = ''.join('["games/%s/","%s","%s","%s","s"],' % (r[0], r[4], r[5], r[6]) + NL for r in table)
+          if 'const DATA=[' not in s:
               raise SystemExit('could not find the DATA list in index.html')
-          s = s.replace('const DATA=[\n', 'const DATA=[\n' + block, 1)
+          s = s.replace('const DATA=[' + NL, 'const DATA=[' + NL + rows, 1)
 
-          cats = [
-              ("'Racing':['PolyTrack',", "'Racing':['HexGL','Retro Racer','PolyTrack',"),
-              ("'Puzzle':['2048',", "'Puzzle':['Loopy','2048',"),
-              ("'Arcade':['Bloons TD 5',", "'Arcade':['Prince of Persia','Super Mario','Pac-Man','Breakout','SkiFree','Astray','Tron 3D','Bloons TD 5',"),
-          ]
-          for old, new in cats:
-              if old in s and new not in s:
-                  s = s.replace(old, new, 1)
-
+          for name in ['HexGL', 'Retro Racer', 'Loopy', 'Super Mario', 'SkiFree', 'Astray', 'Tron 3D']:
+              s = s.replace("'%s'," % name, '')
+          s = s.replace("'Tetris','Time Shooter SWAT'", "'Time Shooter SWAT'", 1)
+          for r in table:
+              marker = "'%s':[" % r[7]
+              if marker in s:
+                  i = s.index(marker) + len(marker)
+                  s = s[:i] + "'%s'," % r[5] + s[i:]
           io.open(path, 'w', encoding='utf-8').write(s)
-          print('listed 10 games in the arcade grid')
+          print('updated the arcade grid')
           PY
 
       - name: Commit the vendored games
@@ -169,9 +196,6 @@ jobs:
           git config user.name "those-who-study-vendor"
           git config user.email "vendor@users.noreply.github.com"
           git add -A games index.html
-          if git diff --cached --quiet; then
-            echo "nothing to commit"
-            exit 0
-          fi
-          git commit -q -m "[vendor] add 10 open-source games (Prince of Persia, HexGL, Pac-Man, Racer, Breakout, Astray, SkiFree, Loopy, Mario, Tron 3D)"
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -q -m "[vendor] swap weak games for six polished, tested ones"
           git push origin HEAD:main
