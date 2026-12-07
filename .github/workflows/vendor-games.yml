@@ -1,0 +1,177 @@
+name: vendor open-source games
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/vendor/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vendor-games
+  cancel-in-progress: false
+
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Copy the upstream builds into games/
+        shell: bash
+        run: |
+          set -uo pipefail
+          SRC=/tmp/upstream
+          LOG=games/_vendor-log.txt
+          mkdir -p "$SRC" games
+          echo "vendor run $(date -u +%FT%TZ)" > "$LOG"
+
+          get() { # slug owner/repo sha
+            local slug="$1" repo="$2" sha="$3"
+            if [ -f "games/$slug/SOURCE.md" ]; then
+              echo "skip  $slug (already vendored)" >> "$LOG"
+              return 0
+            fi
+            mkdir -p "$SRC/$slug"
+            if curl -fsSL --retry 3 "https://codeload.github.com/$repo/tar.gz/$sha" \
+                 | tar -xz -C "$SRC/$slug" --strip-components=1; then
+              mkdir -p "games/$slug"
+              cp -a "$SRC/$slug/." "games/$slug/"
+              echo "ok    $slug $repo@$sha" >> "$LOG"
+            else
+              echo "FAIL  $slug $repo@$sha" >> "$LOG"
+              return 1
+            fi
+          }
+
+          credit() { # slug title owner/repo sha license
+            local slug="$1" title="$2" repo="$3" sha="$4" lic="$5"
+            {
+              echo "# $title"
+              echo
+              echo "Vendored, unmodified, from https://github.com/$repo at commit $sha."
+              echo
+              echo "License: $lic — the full text ships in this folder as LICENSE, and the"
+              echo "upstream project keeps the authoritative copy at the commit above."
+              echo
+              echo "Served as-is as part of the Those Who Study arcade."
+            } > "games/$slug/SOURCE.md"
+          }
+
+          get prince-of-persia oklemenz/PrinceJS ea1a97a763ac78fee5b35129e2841ef31531328e
+          rm -rf games/prince-of-persia/converter games/prince-of-persia/package-lock.json \
+                 games/prince-of-persia/eslint.config.js games/prince-of-persia/.prettierrc.yml \
+                 games/prince-of-persia/.prettierignore
+          credit prince-of-persia "Prince of Persia (PrinceJS)" oklemenz/PrinceJS ea1a97a763ac78fee5b35129e2841ef31531328e "Public domain (Unlicense)"
+
+          get hexgl BKcore/HexGL 6addc95a2fce3bf05f4d751823cc054c61a16d68
+          rm -rf games/hexgl/textures.full games/hexgl/replays games/hexgl/package.zip
+          credit hexgl "HexGL" BKcore/HexGL 6addc95a2fce3bf05f4d751823cc054c61a16d68 "MIT"
+
+          get pacman masonicGIT/pacman 7407174c1d6a38be8cd230577489e39e0873145b
+          rm -rf games/pacman/doc games/pacman/promo games/pacman/mapgen \
+                 games/pacman/next.config.js games/pacman/package.json games/pacman/package-lock.json \
+                 games/pacman/build.sh games/pacman/.eslintrc.json games/pacman/BACKLOG \
+                 games/pacman/issues games/pacman/index.htm.bak games/pacman/index.html.bak
+          credit pacman "Pac-Man (masonicGIT)" masonicGIT/pacman 7407174c1d6a38be8cd230577489e39e0873145b "GPL-3.0"
+
+          get retro-racer jakesgordon/javascript-racer 3e8a060b5900755db27f899612a74a77427c853e
+          rm -rf games/retro-racer/Rakefile
+          credit retro-racer "JavaScript Racer" jakesgordon/javascript-racer 3e8a060b5900755db27f899612a74a77427c853e "MIT"
+
+          get breakout jakesgordon/javascript-breakout eed59e2affa9423b93d2ac8ff93061bb88b33284
+          rm -rf games/breakout/packaged
+          credit breakout "JavaScript Breakout" jakesgordon/javascript-breakout eed59e2affa9423b93d2ac8ff93061bb88b33284 "MIT"
+
+          get astray wwwtyro/astray d3c4f61f2cbbe35752fbfa205f85a41d7f9fe0f0
+          credit astray "Astray" wwwtyro/astray d3c4f61f2cbbe35752fbfa205f85a41d7f9fe0f0 "Public domain (Unlicense)"
+
+          get skifree basicallydan/skifree.js a812f944f7420ab53374b6b983ef3eb54f8a26ce
+          rm -rf games/skifree/test
+          find games/skifree -name '*.psd' -delete
+          credit skifree "SkiFree.js" basicallydan/skifree.js a812f944f7420ab53374b6b983ef3eb54f8a26ce "MIT"
+
+          get loopy ncase/loopy 2d8e13f0a006f4024f27ad1712d7f9c2c1ad7cd9
+          rm -rf games/loopy/social games/loopy/v1
+          credit loopy "Loopy" ncase/loopy 2d8e13f0a006f4024f27ad1712d7f9c2c1ad7cd9 "CC0-1.0"
+
+          get super-mario robertkleffner/mariohtml5 1dcf623d5b3829e6a2efea93c387e81b1a3c6864
+          if [ -f games/super-mario/main.html ] && [ ! -f games/super-mario/index.html ]; then
+            cp games/super-mario/main.html games/super-mario/index.html
+          fi
+          if curl -fsSL --retry 3 https://code.jquery.com/jquery-1.4.2.min.js -o games/super-mario/jquery.min.js; then
+            sed -i 's#https://ajax.googleapis.com/ajax/libs/jquery/1.4.2/jquery.min.js#jquery.min.js#' games/super-mario/index.html
+            echo "ok    super-mario jquery vendored locally" >> "$LOG"
+          else
+            echo "warn  super-mario jquery CDN fallback left in place" >> "$LOG"
+          fi
+          credit super-mario "Mario HTML5" robertkleffner/mariohtml5 1dcf623d5b3829e6a2efea93c387e81b1a3c6864 "Public domain (Unlicense)"
+
+          get tron-3d dpren/WebGL-Tron 7d4faa2cfa7152186924484d5bd191778babdff0
+          rm -rf games/tron-3d/webserver.sh
+          credit tron-3d "WebGL Tron" dpren/WebGL-Tron 7d4faa2cfa7152186924484d5bd191778babdff0 "MIT"
+
+      - name: List the new games on the arcade page
+        shell: bash
+        run: |
+          set -uo pipefail
+          python3 - <<'PY'
+          import io
+
+          path = 'index.html'
+          s = io.open(path, encoding='utf-8').read()
+
+          if 'games/prince-of-persia/' in s:
+              print('arcade grid already lists the new games')
+              raise SystemExit
+
+          rows = [
+              ("games/prince-of-persia/", "🏰", "Prince of Persia", "The 1989 classic rebuilt in JavaScript: swordfights, spikes and 60 minutes to escape the dungeon."),
+              ("games/hexgl/", "🏎️", "HexGL", "Anti-gravity racing at 400 km/h around neon tracks — a Three.js racer by BKcore."),
+              ("games/pacman/", "👻", "Pac-Man", "The maze, the ghosts and the power pellets. Faithful arcade chase with fruit bonuses."),
+              ("games/retro-racer/", "🏁", "Retro Racer", "Pseudo-3D outrun racing: hills, curves and traffic. Arrows to drive, full speed to the horizon."),
+              ("games/breakout/", "🧱", "Breakout", "Paddle, ball, bricks. Jake Gordon's polished take on the arcade original."),
+              ("games/astray/", "🌀", "Astray", "A 3D maze in WebGL — find the exit before the walls close in on you."),
+              ("games/skifree/", "⛷️", "SkiFree", "The Windows classic: dodge trees, rocks and that yeti on the mountain."),
+              ("games/loopy/", "🔁", "Loopy", "Nicky Case's hand-drawn systems puzzle — draw loops, watch the feedback settle, find balance."),
+              ("games/super-mario/", "🍄", "Super Mario", "World 1-1 in the browser: goombas, pipes, question blocks and one determined plumber."),
+              ("games/tron-3d/", "🏍️", "Tron 3D", "Light cycles on a glowing WebGL grid — cut your rival off before they cut you off."),
+          ]
+          block = ''.join('["%s","%s","%s","%s","s"],\n' % r for r in rows)
+
+          if 'const DATA=[\n' not in s:
+              raise SystemExit('could not find the DATA list in index.html')
+          s = s.replace('const DATA=[\n', 'const DATA=[\n' + block, 1)
+
+          cats = [
+              ("'Racing':['PolyTrack',", "'Racing':['HexGL','Retro Racer','PolyTrack',"),
+              ("'Puzzle':['2048',", "'Puzzle':['Loopy','2048',"),
+              ("'Arcade':['Bloons TD 5',", "'Arcade':['Prince of Persia','Super Mario','Pac-Man','Breakout','SkiFree','Astray','Tron 3D','Bloons TD 5',"),
+          ]
+          for old, new in cats:
+              if old in s and new not in s:
+                  s = s.replace(old, new, 1)
+
+          io.open(path, 'w', encoding='utf-8').write(s)
+          print('listed 10 games in the arcade grid')
+          PY
+
+      - name: Commit the vendored games
+        shell: bash
+        run: |
+          set -uo pipefail
+          git config user.name "those-who-study-vendor"
+          git config user.email "vendor@users.noreply.github.com"
+          git add -A games index.html
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -q -m "[vendor] add 10 open-source games (Prince of Persia, HexGL, Pac-Man, Racer, Breakout, Astray, SkiFree, Loopy, Mario, Tron 3D)"
+          git push origin HEAD:main

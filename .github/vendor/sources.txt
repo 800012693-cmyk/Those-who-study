@@ -1,0 +1,14 @@
+Ten human-made open-source browser games, vendored into games/ by .github/workflows/vendor-games.yml.
+
+prince-of-persia  https://github.com/oklemenz/PrinceJS            ea1a97a763ac78fee5b35129e2841ef31531328e  Public domain (Unlicense)
+hexgl              https://github.com/BKcore/HexGL                 6addc95a2fce3bf05f4d751823cc054c61a16d68  MIT
+pacman             https://github.com/masonicGIT/pacman            7407174c1d6a38be8cd230577489e39e0873145b  GPL-3.0
+retro-racer        https://github.com/jakesgordon/javascript-racer  3e8a060b5900755db27f899612a74a77427c853e  MIT
+breakout           https://github.com/jakesgordon/javascript-breakout eed59e2affa9423b93d2ac8ff93061bb88b33284  MIT
+astray             https://github.com/wwwtyro/astray               d3c4f61f2cbbe35752fbfa205f85a41d7f9fe0f0  Public domain (Unlicense)
+skifree            https://github.com/basicallydan/skifree.js       a812f944f7420ab53374b6b983ef3eb54f8a26ce  MIT
+loopy              https://github.com/ncase/loopy                  2d8e13f0a006f4024f27ad1712d7f9c2c1ad7cd9  CC0-1.0
+super-mario        https://github.com/robertkleffner/mariohtml5    1dcf623d5b3829e6a2efea93c387e81b1a3c6864  Public domain (Unlicense)
+tron-3d            https://github.com/dpren/WebGL-Tron              7d4faa2cfa7152186924484d5bd191778babdff0  MIT
+
+To re-vendor or retry, edit any file under .github/vendor/ on main and push.
