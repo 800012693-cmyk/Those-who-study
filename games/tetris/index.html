@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tetris</title>
+<link rel="stylesheet" href="dist/blockrain.css">
+<style>
+  html,body{height:100%;margin:0;background:#1c1c1f;font-family:system-ui,sans-serif;overflow:hidden}
+  #stage{height:100%;display:flex;align-items:center;justify-content:center}
+  #game{width:min(92vw,420px);height:min(88vh,760px)}
+</style>
+</head>
+<body>
+<div id="stage"><div id="game"></div></div>
+<script src="assets/js/jquery-1.11.1.min.js"></script>
+<script src="dist/blockrain.jquery.min.js"></script>
+<script>
+  $('#game').blockrain({ theme: 'candy', speed: 22, autoplay: false });
+</script>
+</body>
+</html>

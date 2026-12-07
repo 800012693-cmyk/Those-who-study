@@ -1,12 +1,15 @@
-vendor run 2026-12-07T17:52:28Z
-ok    prince-of-persia oklemenz/PrinceJS@ea1a97a763ac78fee5b35129e2841ef31531328e
-ok    hexgl BKcore/HexGL@6addc95a2fce3bf05f4d751823cc054c61a16d68
-ok    pacman masonicGIT/pacman@7407174c1d6a38be8cd230577489e39e0873145b
-ok    retro-racer jakesgordon/javascript-racer@3e8a060b5900755db27f899612a74a77427c853e
-ok    breakout jakesgordon/javascript-breakout@eed59e2affa9423b93d2ac8ff93061bb88b33284
-ok    astray wwwtyro/astray@d3c4f61f2cbbe35752fbfa205f85a41d7f9fe0f0
-ok    skifree basicallydan/skifree.js@a812f944f7420ab53374b6b983ef3eb54f8a26ce
-ok    loopy ncase/loopy@2d8e13f0a006f4024f27ad1712d7f9c2c1ad7cd9
-ok    super-mario robertkleffner/mariohtml5@1dcf623d5b3829e6a2efea93c387e81b1a3c6864
-ok    super-mario jquery vendored locally
-ok    tron-3d dpren/WebGL-Tron@7d4faa2cfa7152186924484d5bd191778babdff0
+vendor run 2026-12-07T21:06:52Z
+drop  hexgl
+drop  tron-3d
+drop  super-mario
+drop  skifree
+drop  astray
+drop  retro-racer
+drop  loopy
+ok    clumsy-bird ellisonleao/clumsy-bird@fae3d487d5102af29fb3f78431cbd45e9b83aed3
+ok    dino-runner wayou/t-rex-runner@5455bfa408ec6b707c7300ff194b7390733a766d
+ok    space-invaders StrykerKKD/SpaceInvaders@6de3f7cfe5ec0cc07e8a437bd80af7b6246c3c1d
+ok    tetris Aerolab/blockrain.js@ba6d4192370d2ce4f75ce31796f345eb5711b489
+ok    tetris player page written
+ok    mahjong danbeck/green-mahjong@80d94414f234bdbe12823bde71f239314d2688b4
+ok    mykonos boona13/mykonos-island-voxels@ca5faeea84fc7dc8e18a6b8e899f432884dfe831
