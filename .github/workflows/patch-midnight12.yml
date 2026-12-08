@@ -1,0 +1,25 @@
+name: patch-midnight12
+on:
+  push:
+    paths:
+      - '.github/midnight12/**'
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply patch
+        run: python3 .github/midnight12/patch.py
+      - name: Commit
+        run: |
+          git config user.name "arcade-bot"
+          git config user.email "arcade-bot@users.noreply.github.com"
+          git add assets/games-data.js
+          if git diff --cached --quiet; then
+            echo "nothing to commit"
+            exit 0
+          fi
+          git commit -m "Point the Shift At Midnight card at the free demo"
+          git push
