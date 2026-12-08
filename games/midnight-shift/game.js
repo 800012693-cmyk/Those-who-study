@@ -12,7 +12,7 @@ const irnd = (a, b) => Math.floor(rnd(a, b + 1));
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const chance = p => Math.random() < p;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const money = n => '$' + Math.round(n);
+const money = n => (n < 0 ? '-$' : '$') + Math.abs(Math.round(n));
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = irnd(0, i);[a[i], a[j]] = [a[j], a[i]]; } return a; }
 function shade(hex, amt) {
@@ -85,7 +85,6 @@ const QUESTIONS = [
 ];
 const ROAD = ['Up to Colville, my sister’s got a flat.', 'Just passing through — long drive.', 'Home. It’s been a long shift.', 'Back to the mill, I’m on at four.', 'Nowhere special. Just driving.'];
 const LOCAL = ['Grew up two towns over.', 'Moved out here in ’88.', 'Born here, unfortunately.', 'Not really. Stayed for work.', 'My folks are out on Route 9.'];
-const CREEPY = ['I go where you go.', 'I have always been here.', 'There is no road after this one.', 'I am going home. You are already there.', 'I don’t remember. I don’t remember.'];
 
 /* ---------------- faces ---------------- */
 function randomFace() {
@@ -260,7 +259,6 @@ const G = {
   cfg: NIGHTS[0],
   breach: null,
   endless: false,
-  flick: 0,
   t: 0
 };
 const BEST_KEY = 'midnightShift.best';
@@ -298,8 +296,7 @@ function makeCustomer() {
     asked: {},
     rec: { name, dob, addr, note: '' },
     blink: 0, blinkAt: rnd(2, 5),
-    sway: rnd(0, 7),
-    tellList: []
+    sway: rnd(0, 7)
   };
 
   if (isDoppel) {
@@ -336,7 +333,7 @@ function log(msg) {
 function clockText() {
   const h = Math.floor(G.clock / 60), m = Math.floor(G.clock % 60);
   const hh = h === 0 ? 12 : h;
-  return `${hh}:${String(m).padStart(2, '0')} ${h < 6 ? 'AM' : 'AM'}`;
+  return `${hh}:${String(m).padStart(2, '0')} AM`;
 }
 function panel(html) { $('#panel').innerHTML = html; }
 function hint(text) { panel('<div class="hint">' + text + '</div>'); }
@@ -409,12 +406,9 @@ function act(kind) {
     const rows = QUESTIONS.map(qi => {
       let a;
       if (qi.k === 'name') {
-        a = c.wrongName && c.tells && c.tells.includes('answer') ? c.wrongName : c.name;
-        if (c.isDoppel && !c.wrongName && chance(.35)) a = c.name.split(' ')[0] + '.';
-      } else if (qi.k === 'road') {
-        a = c.isDoppel ? pick(CREEPY) : pick(ROAD);
+        a = c.isDoppel && c.tells && c.tells.includes('answer') && c.wrongName ? c.wrongName : c.name;
       } else {
-        a = c.isDoppel ? pick(CREEPY) : pick(LOCAL);
+        a = pick(qi.k === 'road' ? ROAD : LOCAL);
       }
       return `<q>${qi.q}</q><b>“${esc(a)}”</b>`;
     }).join('');
@@ -428,9 +422,9 @@ function act(kind) {
   }
 }
 
-function endCustomer(nextMs) {
+function endCustomer() {
   G.cur = null;
-  G.nextIn = (nextMs || 1600) / 1000 * rnd(.85, 1.2);
+  G.nextIn = 1.6 * rnd(.85, 1.2);
   hint('Nobody at the counter. Watch the door.');
   updateHud();
 }
@@ -491,6 +485,7 @@ function startBreach() {
   show('breach');
   const zone = $('#boardzone');
   zone.innerHTML = '';
+  G.boardRects = [];
   G.breach = { left: 5, t: 8, total: 8 };
   for (let i = 0; i < 5; i++) addBoard();
   $('#breachBar').style.width = '100%';
@@ -502,8 +497,17 @@ function addBoard() {
   const b = document.createElement('button');
   b.className = 'board';
   b.textContent = 'BOARD';
-  b.style.left = rnd(2, 84) + '%';
-  b.style.top = rnd(6, 76) + '%';
+  const bw = 74, bh = 54;
+  const zw = zone.clientWidth || 700, zh = zone.clientHeight || 300;
+  let x = 0, y = 0;
+  for (let tries = 0; tries < 80; tries++) {
+    x = rnd(4, Math.max(6, zw - bw - 4));
+    y = rnd(4, Math.max(6, zh - bh - 4));
+    if (!G.boardRects.some(q => Math.abs(q.x - x) < bw + 8 && Math.abs(q.y - y) < bh + 8)) break;
+  }
+  G.boardRects.push({ x, y });
+  b.style.left = x + 'px';
+  b.style.top = y + 'px';
   b.addEventListener('click', () => {
     if (G.phase !== 'breach') return;
     b.remove();
@@ -619,7 +623,7 @@ function finishNight(ok, reason) {
     addOverBtn('Retry shift', 'primary', () => startNight(G.night));
     addOverBtn('Back to title', '', () => { show('title'); refreshBest(); });
   }
-  saveBest();
+  if (won) saveBest();
 }
 
 function death(reason) {
@@ -635,7 +639,6 @@ function death(reason) {
   const btns = $('#overBtns'); btns.innerHTML = '';
   addOverBtn('Retry shift', 'primary', () => startNight(G.night));
   addOverBtn('Back to title', '', () => { show('title'); refreshBest(); });
-  saveBest();
   SFX.lose();
 }
 function addOverBtn(label, cls, fn) {
@@ -659,6 +662,8 @@ function refreshBest() {
 }
 
 /* ---------------- loop ---------------- */
+function paused() { return $('#rules').classList.contains('show'); }
+
 function tickPlay(dt) {
   G.clock += dt * (360 / G.cfg.len);
   if (G.clock >= 360) {
@@ -701,7 +706,11 @@ function spawnCustomer() {
 
 /* ---------------- scene drawing ---------------- */
 const cv = $('#cv'), cx = cv.getContext('2d');
+let lastFitAt = -1e9;
 function fit() {
+  const now = performance.now();
+  if (now - lastFitAt < 150) return;
+  lastFitAt = now;
   const r = cv.getBoundingClientRect();
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const w = Math.max(360, Math.round(r.width * dpr));
@@ -833,14 +842,14 @@ function scene(t, dt) {
   }
 }
 
-let last = performance.now();
+let last = performance.now(), lastHud = 0;
 function frame(now) {
   const dt = Math.min((now - last) / 1000, .05);
   last = now;
   G.t += dt;
 
-  if (G.phase === 'play') tickPlay(dt);
-  if (G.phase === 'breach' && G.breach) {
+  if (G.phase === 'play' && !paused()) tickPlay(dt);
+  if (G.phase === 'breach' && G.breach && !paused()) {
     G.breach.t -= dt;
     const f = clamp(G.breach.t / G.breach.total, 0, 1);
     $('#breachBar').style.width = (f * 100) + '%';
@@ -858,7 +867,7 @@ function frame(now) {
   }
 
   if (G.phase === 'play' || G.phase === 'title') scene(now / 1000, dt);
-  if (G.phase === 'play') updateHud();
+  if (G.phase === 'play' && now - lastHud > 90) { updateHud(); lastHud = now; }
   requestAnimationFrame(frame);
 }
 
@@ -878,7 +887,7 @@ $('#rules').addEventListener('click', e => { if (e.target.id === 'rules') $('#ru
 $$('.acts .btn').forEach(b => b.addEventListener('click', () => act(b.dataset.act)));
 $('#chore').addEventListener('click', doChore);
 document.addEventListener('keydown', e => {
-  if (G.phase !== 'play') return;
+  if (G.phase !== 'play' || paused()) return;
   const map = { 1: 'id', 2: 'rec', 3: 'ask', 4: 'serve', 5: 'turn', 6: 'shoot' };
   if (map[e.key]) { e.preventDefault(); act(map[e.key]); }
 });
