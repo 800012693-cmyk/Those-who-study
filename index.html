@@ -22,6 +22,8 @@
     var stored = localStorage.getItem('tws-theme');
     var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    var meta = document.getElementById('theme-color');
+    if (meta) meta.setAttribute('content', dark ? '#0f1214' : '#f6f4ef');
   } catch (e) {
     document.documentElement.setAttribute('data-theme', 'light');
   }
@@ -106,7 +108,7 @@
 </div>
 </section>
 
-    <section id="arcade" aria-labelledby="arcade-h">
+    <section id="arcade" aria-labelledby="arcade-h" tabindex="-1">
       <div class="sec-head">
         <div>
           <span class="kicker">Between two study blocks</span>
