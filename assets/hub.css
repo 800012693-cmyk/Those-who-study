@@ -79,6 +79,11 @@ img { max-width: 100%; height: auto; }
 }
 .skip:focus { left: 0; }
 
+.vh {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; border-radius: 4px; }
 
 .shell { width: min(var(--shell), calc(100% - 2 * clamp(18px, 5vw, 40px))); margin-inline: auto; }
@@ -261,7 +266,7 @@ h2 { font-size: clamp(1.65rem, 3vw, 2.35rem); margin: 0; line-height: 1.15; }
 .card__name { font-weight: 620; font-size: 14px; letter-spacing: -.005em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card__desc { font-size: 12.5px; color: var(--muted); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .card__go { font-size: 14px; color: var(--faint); opacity: 0; transform: translate3d(-4px, 0, 0); transition: opacity .2s ease, transform .2s ease, color .2s ease; }
-.card:hover .card__go, .card:focus-visible .card__go { opacity: 1; transform: none; color: var(--accent); }
+.card:hover .card__go, .card:focus .card__go, .card:focus-visible .card__go { opacity: 1; transform: none; color: var(--accent); }
 .card[hidden] { display: none; }
 
 @keyframes card-in { from { opacity: 0; transform: translate3d(0, 12px, 0); } to { opacity: 1; transform: none; } }
@@ -325,12 +330,9 @@ h2 { font-size: clamp(1.65rem, 3vw, 2.35rem); margin: 0; line-height: 1.15; }
   .card:hover, .unit:hover, .btn:hover, .ghost-btn:hover { transform: none !important; }
 }
 
-/* cross-document transitions where supported (Chrome 126+); harmless elsewhere */
-@view-transition { navigation: auto; }
-::view-transition-old(root) { animation: vt-out .16s ease both; }
-::view-transition-new(root) { animation: vt-in .22s ease both; }
-@keyframes vt-out { to { opacity: 0; } }
-@keyframes vt-in { from { opacity: 0; } }
+/* in-site navigation: fade the page out before the next document loads.
+   Opacity only, skipped entirely under reduced motion. */
+html.is-leaving body { opacity: 0; transition: opacity .14s ease; }
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+  html.is-leaving body { transition: none; opacity: 1; }
 }
