@@ -1,0 +1,83 @@
+name: night watch cleanup
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/nightwatch/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightwatch
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Drop the borrowed horror games, file the new one
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf games/fnaf-web games/doors
+
+          python3 - <<'PY'
+          import io
+
+          src = '.github/vendor/sources.txt'
+          try:
+              lines = io.open(src, encoding='utf-8').read().splitlines(True)
+              keep = [l for l in lines if not l.startswith(('fnaf-web|', 'doors|'))]
+              if len(keep) != len(lines):
+                  io.open(src, 'w', encoding='utf-8').write(''.join(keep))
+                  print('dropped the two rows from the vendor table')
+          except FileNotFoundError:
+              pass
+
+          path = 'index.html'
+          s = io.open(path, encoding='utf-8').read()
+
+          drop = ('["games/fnaf-web/"', '["games/doors/"')
+          lines = s.splitlines(True)
+          keep = [l for l in lines if not any(d in l for d in drop)]
+          if len(keep) != len(lines):
+              print('removed %d cards' % (len(lines) - len(keep)))
+          s = ''.join(keep)
+
+          old_h = "'Horror':['Doors','Five Nights at Freddy\\'s','Baldi\\'s Basics','Pixel Jackpot'],"
+          new_h = "'Horror':['Midnight Shift','Baldi\\'s Basics','Pixel Jackpot'],"
+          if old_h in s:
+              s = s.replace(old_h, new_h)
+              print('Horror now starts with Midnight Shift')
+
+          card = ('["games/midnight-shift/","\U0001F319","Midnight Shift",'
+                  '"Night shift at a lonely gas station: check licences, county records and faces, '
+                  'and keep the doppelgangers out till 6 AM.","s"],' + chr(10))
+          if 'games/midnight-shift/' not in s:
+              s = s.replace('const DATA=[' + chr(10), 'const DATA=[' + chr(10) + card, 1)
+              print('added the Midnight Shift card')
+
+          io.open(path, 'w', encoding='utf-8').write(s)
+          PY
+
+          grep -q 'games/midnight-shift/' index.html || { echo "card missing"; exit 1; }
+          if grep -q 'games/fnaf-web/\|games/doors/' index.html; then echo "stale cards remain"; exit 1; fi
+
+      - name: Commit
+        shell: bash
+        run: |
+          set -uo pipefail
+          git config user.name "those-who-study-vendor"
+          git config user.email "vendor@users.noreply.github.com"
+          git add -A games index.html .github/vendor/sources.txt
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -q -m "Swap the borrowed horror games for our own Midnight Shift"
+          git push origin HEAD:main

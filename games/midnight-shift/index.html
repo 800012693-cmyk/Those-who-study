@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midnight Shift</title>
+<meta name="description" content="A browser clone of the night-shift doppelganger loop: run a gas station, check IDs, and keep the wrong ones out.">
+<style>
+  :root{
+    --bg:#070a09; --panel:#0d1310; --panel2:#111a15; --line:#1f2c24;
+    --ink:#cfe9d6; --dim:#7d9a87; --green:#5ef08a; --amber:#ffb454;
+    --red:#ff5a5f; --paper:#d8d2ba; --paper-ink:#2a2a22;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; background:radial-gradient(120% 90% at 50% 0%,#0d1411 0%,var(--bg) 60%);
+    color:var(--ink); font-family:var(--mono); overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::after{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:50;
+    background:repeating-linear-gradient(to bottom,rgba(0,0,0,.16) 0 1px,transparent 1px 3px);
+    opacity:.35; mix-blend-mode:multiply;
+  }
+  #app{height:100%; display:flex; flex-direction:column}
+  .screen{display:none; height:100%; flex-direction:column}
+  .screen.show{display:flex}
+  button{font-family:inherit; color:inherit; cursor:pointer}
+  .btn{
+    border:1px solid var(--line); background:linear-gradient(180deg,#142019,#0d1512);
+    color:var(--ink); padding:11px 14px; border-radius:2px; letter-spacing:.06em;
+    font-size:12px; text-transform:uppercase; transition:transform .06s,border-color .15s,background .15s;
+  }
+  .btn:hover{border-color:#39584a; background:#16231c}
+  .btn:active{transform:translateY(1px)}
+  .btn:disabled{opacity:.35; cursor:not-allowed}
+  .btn.primary{border-color:#2c6b45; background:linear-gradient(180deg,#173a28,#0f2419); color:#c8ffdc}
+  .btn.warn{border-color:#5c2b2b; background:linear-gradient(180deg,#2a1414,#180d0d); color:#ffd3d3}
+  .btn small{display:block; font-size:9px; opacity:.55; letter-spacing:0}
+
+  /* ---------- title ---------- */
+  #title{align-items:center; justify-content:center; text-align:center; padding:24px; gap:18px; overflow:auto}
+  .logo{font-size:clamp(30px,7vw,64px); letter-spacing:.22em; margin:0; color:#e7fff0;
+    text-shadow:0 0 24px rgba(94,240,138,.25),0 0 2px rgba(94,240,138,.8)}
+  .logo span{color:var(--amber); text-shadow:0 0 24px rgba(255,180,84,.25)}
+  .tag{color:var(--dim); font-size:12px; letter-spacing:.18em; text-transform:uppercase}
+  .blurb{max-width:520px; color:#9dbba8; font-size:13px; line-height:1.75}
+  .titlebar{display:flex; gap:10px; flex-wrap:wrap; justify-content:center}
+  .fine{color:#4f6656; font-size:10px; letter-spacing:.14em; text-transform:uppercase}
+  #how{max-width:560px; text-align:left; color:#9dbba8; font-size:12px; line-height:1.9;
+    border:1px solid var(--line); background:#0a110d; padding:16px 18px; display:none}
+  #how.show{display:block}
+  #how b{color:var(--ink)} #how .k{color:var(--amber)}
+
+  /* ---------- play ---------- */
+  .hud{
+    display:flex; gap:14px; align-items:center; padding:8px 14px; border-bottom:1px solid var(--line);
+    background:#080d0a; font-size:11px; letter-spacing:.08em; flex-wrap:wrap;
+  }
+  .hud .cell{display:flex; gap:7px; align-items:baseline; white-space:nowrap}
+  .hud .lbl{color:#51695c; font-size:9px; text-transform:uppercase}
+  .hud .val{color:#dff7e7}
+  .hud .val.bad{color:var(--red)}
+  .hud .val.good{color:var(--green)}
+  .grow{flex:1}
+  #cash.warn{color:var(--amber)}
+  .pat{width:130px; height:6px; background:#16231c; border:1px solid var(--line); position:relative; overflow:hidden}
+  .pat i{position:absolute; inset:0 auto 0 0; width:100%; background:var(--green); transition:width .12s linear}
+  .pat.low i{background:var(--amber)} .pat.crit i{background:var(--red)}
+  .hearts{letter-spacing:2px; color:#3b5245}
+  .hearts b{color:var(--red); font-weight:400}
+  .iconbtn{border:1px solid var(--line); background:#0c1410; padding:4px 8px; font-size:10px; border-radius:2px; color:var(--dim)}
+
+  .stage{flex:1; display:grid; grid-template-columns:minmax(0,1.45fr) minmax(300px,.9fr); min-height:0}
+  .scene{position:relative; overflow:hidden; background:#040706; display:flex; align-items:center; justify-content:center}
+  #cv{width:100%; height:100%; display:block; background:#040706}
+  .vign{position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(80% 70% at 50% 45%,transparent 40%,rgba(0,0,0,.75) 100%)}
+  .chore{
+    position:absolute; left:50%; bottom:16px; transform:translateX(-50%);
+    border:1px solid #6b4a1e; background:#1d1408; color:#ffd9a1; padding:9px 13px;
+    font-size:11px; letter-spacing:.08em; border-radius:2px; display:none; align-items:center; gap:10px;
+    box-shadow:0 0 24px rgba(255,180,84,.15);
+  }
+  .chore.show{display:flex}
+  .chore i{font-style:normal; color:#ff9b3d}
+
+  .side{border-left:1px solid var(--line); background:linear-gradient(180deg,#0b120e,#080d0a);
+    display:flex; flex-direction:column; min-height:0}
+  .who{padding:12px 14px; border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:10px}
+  .who .nm{font-size:15px; letter-spacing:.08em; color:#e6fff0; text-transform:uppercase}
+  .who .tag{font-size:9px; color:#5a7365; letter-spacing:.14em; text-transform:uppercase}
+  .acts{display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:12px}
+  .acts .btn{padding:9px 8px; font-size:11px; text-align:left}
+  .panel{padding:0 13px 14px; overflow:auto; flex:1; min-height:0}
+  .hint{color:#5d7a69; font-size:11px; line-height:1.8; border:1px dashed #1d2b23; padding:10px 12px}
+
+  .idcard{background:linear-gradient(165deg,#e6e0c6,#cfc9ae); color:var(--paper-ink);
+    border-radius:3px; padding:10px 11px; box-shadow:0 8px 18px rgba(0,0,0,.45); font-size:11px}
+  .idcard .top{display:flex; justify-content:space-between; font-size:8px; letter-spacing:.1em; opacity:.7; border-bottom:1px solid rgba(0,0,0,.25); padding-bottom:5px; margin-bottom:8px; text-transform:uppercase}
+  .idcard .body{display:flex; gap:10px}
+  .idcard canvas{background:#b9b39c; border:1px solid rgba(0,0,0,.25); width:84px; height:104px; flex:none}
+  .idcard dl{margin:0; display:grid; grid-template-columns:auto 1fr; gap:3px 8px; font-size:10.5px; align-content:start}
+  .idcard dt{opacity:.55; font-size:8.5px; letter-spacing:.08em; text-transform:uppercase; padding-top:2px}
+  .idcard dd{margin:0; font-weight:600; letter-spacing:.02em}
+  .idcard .flag{margin-top:7px; font-size:8.5px; letter-spacing:.1em; color:#8a2b25; text-transform:uppercase}
+
+  .record{background:#07120c; border:1px solid #1b3326; padding:11px 12px; font-size:11.5px; line-height:1.9}
+  .record .row{display:flex; justify-content:space-between; gap:10px; border-bottom:1px dotted #14251b; padding:2px 0}
+  .record .row span:first-child{color:#4e6b5a; font-size:9.5px; letter-spacing:.1em; text-transform:uppercase}
+  .record .ok{color:var(--green)} .record .no{color:var(--red)}
+  .record .note{margin-top:7px; color:#c9a06a; font-size:10px; letter-spacing:.05em}
+
+  .talk{border-left:2px solid #23392c; padding-left:10px; font-size:11.5px; line-height:1.8; color:#a9c6b4}
+  .talk q{display:block; color:#6f8d7c; font-size:10px; margin-top:8px; letter-spacing:.04em}
+  .talk q:first-child{margin-top:0}
+  .talk b{color:#e2ffe9; font-weight:500}
+
+  .logbar{border-top:1px solid var(--line); background:#070c09; padding:6px 14px; font-size:10.5px; color:#6d8b78; height:34px; overflow:hidden}
+  #log{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  #log b{color:#c9e6d3; font-weight:400}
+
+
+  /* ---------- rules modal ---------- */
+  #rules{position:fixed; inset:0; z-index:60; background:rgba(3,6,5,.86); display:none; align-items:center; justify-content:center; padding:20px}
+  #rules.show{display:flex}
+  .rulesbox{max-width:560px; border:1px solid var(--line); background:#0a110d; padding:20px 22px; font-size:12.5px; line-height:1.95; color:#a9c6b4}
+  .rulesbox h3{margin:0 0 10px; font-size:12px; letter-spacing:.2em; color:#dff7e7; text-transform:uppercase; font-weight:400}
+  .rulesbox b{color:#e6fff0} .rulesbox .k{color:var(--amber)}
+  .rulesbox .btn{margin-top:14px}
+
+  /* ---------- breach ---------- */
+  #breach{background:radial-gradient(70% 60% at 50% 40%,#2a0a0a,#070303 70%); align-items:center; justify-content:center; position:relative; padding:20px; text-align:center}
+  #breach h2{margin:0 0 6px; font-size:clamp(20px,4vw,34px); letter-spacing:.2em; color:#ff8b8b; text-shadow:0 0 25px rgba(255,60,60,.5)}
+  #breach p{color:#c98d8d; font-size:12px; letter-spacing:.12em; margin:0 0 18px; text-transform:uppercase}
+  #breach .timer{width:min(520px,90vw); height:5px; background:#2a1212; margin:0 auto 22px; position:relative; overflow:hidden}
+  #breach .timer i{position:absolute; inset:0 auto 0 0; background:#ff5a5f; width:100%}
+  #boardzone{position:relative; width:min(760px,94vw); height:min(360px,46vh); border:1px solid #3a1a1a; background:
+    repeating-linear-gradient(90deg,#0b0505 0 44px,#0e0707 44px 88px); overflow:hidden}
+  .board{position:absolute; width:74px; height:54px; border:1px solid #7a4a2a;
+    background:repeating-linear-gradient(180deg,#4a2f18 0 8px,#3a2412 8px 16px);
+    color:#ffd9a1; font-size:9px; letter-spacing:.05em; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 0 20px rgba(255,120,60,.25); animation:pop .12s ease-out}
+  @keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+  #breach .left{margin-top:14px; font-size:11px; color:#a86f6f; letter-spacing:.14em}
+
+  /* ---------- over / result ---------- */
+  #over{align-items:center; justify-content:center; text-align:center; padding:24px; gap:14px; overflow:auto}
+  #over h2{margin:0; font-size:clamp(22px,5vw,40px); letter-spacing:.18em}
+  #over h2.dead{color:#ff6b6b; text-shadow:0 0 26px rgba(255,60,60,.35)}
+  #over h2.win{color:var(--green); text-shadow:0 0 26px rgba(94,240,138,.3)}
+  .stats{display:flex; gap:26px; flex-wrap:wrap; justify-content:center; margin:6px 0 4px}
+  .stats div{font-size:11px; color:#6d8b78; letter-spacing:.1em; text-transform:uppercase}
+  .stats b{display:block; font-size:22px; color:#e6fff0; letter-spacing:.02em; margin-top:4px}
+  .quip{max-width:520px; color:#9dbba8; font-size:12.5px; line-height:1.9}
+
+  @media (max-width:820px){
+    .stage{grid-template-columns:1fr; grid-template-rows:minmax(180px,44vh) 1fr}
+    .side{border-left:0; border-top:1px solid var(--line)}
+    .scene{min-height:0}
+    .hud{font-size:10px; gap:9px}
+    .pat{width:80px}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="rules">
+    <div class="rulesbox">
+      <h3>How to spot a doppelganger</h3>
+      <b>Their licence photo will not match their face.</b> Look at the hair colour, the glasses, the hat, the eyes, the width of the jaw.<br>
+      <b>Their county record will not match their licence</b> — a different birth year, a different address number, a different first name, or no record at all.<br>
+      <b>They will not know their own name.</b> Ask. A person answers without thinking.<br>
+      If all three line up, serve them. If one does not, turn them away or shoot. Shooting a person ends your shift.<br>
+      Miss one and it comes back before dawn — board the windows fast.
+      <div><button class="btn primary" id="rulesClose">Got it</button></div>
+    </div>
+  </div>
+
+
+  <!-- title -->
+  <section id="title" class="screen show">
+    <div class="tag">3 A.M. · GAS &amp; GO · EXIT 14</div>
+    <h1 class="logo">MIDNIGHT <span>SHIFT</span></h1>
+    <p class="blurb">Run the counter until six. Check the licence, check the county record, and watch the face.
+      Most customers are people. Some are wearing one.</p>
+    <div class="titlebar">
+      <button class="btn primary" id="clockIn">Clock in<small>shift 1 of 5</small></button>
+      <button class="btn" id="howBtn">How to play</button>
+      <button class="btn" id="muteBtn">Sound: on</button>
+    </div>
+    <div id="how">
+      <b>1. Check the ID.</b> Name, date of birth, address, and the photo.<br>
+      <b>2. Check the county record</b> on the terminal and compare it to the licence.<br>
+      <b>3. Ask a question.</b> A person knows their own name.<br>
+      <b>4. Serve</b> the ones that add up. <b>Turn away</b> the ones that do not.
+      <b>Shoot</b> only when you are certain — the county pays a bounty, but a mistake costs you the shift.<br>
+      <b>5. Keep the shelves and the floor.</b> Ignore a spill and it eats into the night's takings.<br>
+      Miss a doppelganger and it comes back before dawn. Board the windows when it does.
+      <div style="margin-top:10px;color:#6f8d7c">Keys: <span class="k">1</span> ID · <span class="k">2</span> records · <span class="k">3</span> question · <span class="k">4</span> serve · <span class="k">5</span> turn away · <span class="k">6</span> shoot</div>
+    </div>
+    <div class="fine">Best shift: <span id="best">—</span></div>
+  </section>
+
+  <!-- play -->
+  <section id="play" class="screen">
+    <header class="hud">
+      <div class="cell"><span class="lbl">Night</span><span class="val" id="hNight">1</span></div>
+      <div class="cell"><span class="lbl">Time</span><span class="val" id="hClock">12:00 AM</span></div>
+      <div class="cell"><span class="lbl">Takings</span><span class="val" id="cash">$0</span></div>
+      <div class="cell"><span class="lbl">Quota</span><span class="val" id="quota">$0</span></div>
+      <div class="grow"></div>
+      <div class="cell"><span class="lbl">Patience</span><span class="pat" id="pat"><i></i></span></div>
+      <div class="cell"><span class="lbl">Complaints</span><span class="hearts" id="hearts">○○○</span></div>
+      <button class="iconbtn" id="help2" title="How to play">?</button>
+      <button class="iconbtn" id="mute2" title="Sound">♪</button>
+    </header>
+    <div class="stage">
+      <div class="scene">
+        <canvas id="cv" width="700" height="420"></canvas>
+        <div class="vign"></div>
+        <button class="chore" id="chore"><i>!</i><span id="choreTxt">Spill</span><span id="choreTime">10s</span></button>
+      </div>
+      <aside class="side">
+        <div class="who"><span class="nm" id="whoName">Empty</span><span class="tag" id="whoTag">no customer</span></div>
+        <div class="acts">
+          <button class="btn" data-act="id">Check ID<small>1</small></button>
+          <button class="btn" data-act="rec">Records<small>2</small></button>
+          <button class="btn" data-act="ask">Question<small>3</small></button>
+          <button class="btn" data-act="serve">Serve<small>4</small></button>
+          <button class="btn warn" data-act="turn">Turn away<small>5</small></button>
+          <button class="btn warn" data-act="shoot">Shoot<small>6</small></button>
+        </div>
+        <div class="panel" id="panel">
+          <div class="hint" id="hint">Nobody at the counter. Watch the door.</div>
+        </div>
+      </aside>
+    </div>
+    <footer class="logbar"><div id="log">Shift start. The pumps are quiet.</div></footer>
+  </section>
+
+  <!-- breach -->
+  <section id="breach" class="screen">
+    <h2>SOMETHING CAME BACK</h2>
+    <p>Board every window before it reaches the counter</p>
+    <div class="timer"><i id="breachBar"></i></div>
+    <div id="boardzone"></div>
+    <div class="left" id="breachLeft">5 boards left</div>
+  </section>
+
+  <!-- result / death / win -->
+  <section id="over" class="screen">
+    <h2 id="overTitle" class="dead">SHIFT OVER</h2>
+    <div class="quip" id="quip"></div>
+    <div class="stats">
+      <div>Takings<b id="sTake">$0</b></div>
+      <div>Quota<b id="sQuota">$0</b></div>
+      <div>Served<b id="sServed">0</b></div>
+      <div>Turned<b id="sTurned">0</b></div>
+    </div>
+    <div class="titlebar" id="overBtns"></div>
+  </section>
+
+</div>
+<script src="game.js"></script>
+</body>
+</html>
