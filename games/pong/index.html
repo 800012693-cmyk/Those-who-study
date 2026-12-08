@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pong — Those Who Study</title>
+  <meta name="description" content="Pong, the 1972 original: beat the computer paddle or a friend on one keyboard. Touch controls on phones." />
+  <link rel="stylesheet" href="pong.css" />
+  <style>
+    html, body { margin: 0; padding: 0; background: #000; }
+    body { overflow-x: hidden; -webkit-user-select: none; user-select: none; }
+    #game { display: block; max-width: 100%; margin: 0 auto; }
+    #sidebar { display: none !important; }
+    #touch { display: none; position: fixed; left: 0; right: 0; bottom: 0; padding: 10px; gap: 10px; grid-template-columns: 1.2fr 1fr 1fr 1fr; background: rgba(0,0,0,.72); }
+    #touch button { font: 600 15px/1 system-ui, sans-serif; color: #fff; background: #1b1f27; border: 1px solid #4a5364; border-radius: 10px; padding: 18px 0; touch-action: none; }
+    #touch button:active { background: #2b3342; }
+    @media (pointer: coarse) { #touch { display: grid; } body { padding-bottom: 84px; } }
+    @media (max-width: 560px) { #game { width: 100%; height: auto; } }
+  </style>
+</head>
+<body>
+  <canvas id="game" width="640" height="480">
+    Sorry, this game needs the HTML5 canvas element.
+  </canvas>
+  <div id="touch" aria-label="Touch controls">
+    <button data-start="1">Start</button>
+    <button data-hold="81" aria-label="Paddle up">▲</button>
+    <button data-hold="65" aria-label="Paddle down">▼</button>
+    <button data-start="2">2P</button>
+  </div>
+  <script src="game.js" type="text/javascript"></script>
+  <script src="pong.js" type="text/javascript"></script>
+  <script type="text/javascript">
+    Game.ready(function () {
+      Game.start('game', Pong, { sound: true, stats: false, footprints: false, predictions: false });
+    });
+
+    // The game reads legacy keyCode values; build events that carry them.
+    function sendKey(type, code) {
+      var e = document.createEvent('Event');
+      e.initEvent(type, true, true);
+      e.keyCode = code;
+      window.dispatchEvent(e);
+      document.dispatchEvent(e);
+    }
+
+    document.querySelectorAll('#touch [data-hold]').forEach(function (btn) {
+      var code = parseInt(btn.getAttribute('data-hold'), 10);
+      var down = function (ev) { ev.preventDefault(); sendKey('keydown', code); };
+      var up = function (ev) { ev.preventDefault(); sendKey('keyup', code); };
+      btn.addEventListener('pointerdown', down);
+      btn.addEventListener('pointerup', up);
+      btn.addEventListener('pointercancel', up);
+      btn.addEventListener('pointerleave', up);
+    });
+    document.querySelectorAll('#touch [data-start]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        sendKey('keydown', btn.getAttribute('data-start') === '2' ? 50 : 49);
+      });
+    });
+    document.getElementById('game').addEventListener('pointerdown', function () {
+      sendKey('keydown', 49);
+    });
+  </script>
+</body>
+</html>

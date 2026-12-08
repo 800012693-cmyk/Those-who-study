@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asteroids — Those Who Study</title>
+  <meta name="description" content="HTML5 Asteroids: shoot the rocks, dodge the debris and stay alive as the screen fills up." />
+  <style>
+    html, body { margin: 0; padding: 0; background: #000; color: #fff; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    body { overflow-x: hidden; touch-action: none; -webkit-user-select: none; user-select: none; }
+    #game-container { max-width: 100%; }
+    #canvas { display: block; max-width: 100%; height: auto; margin: 0 auto; background: #000; border: 0; }
+    #left-controls, #right-controls { display: none !important; }
+    #touch { display: none; position: fixed; left: 0; right: 0; bottom: 0; padding: 10px; gap: 10px; grid-template-columns: repeat(4, 1fr); background: rgba(0,0,0,.6); }
+    #touch button { font: 600 15px/1 system-ui, sans-serif; color: #fff; background: #1b1f27; border: 1px solid #4a5364; border-radius: 10px; padding: 18px 0; touch-action: none; }
+    #touch button:active { background: #2b3342; }
+    @media (pointer: coarse) { #touch { display: grid; } #canvas { margin-bottom: 84px; } }
+    @media (max-width: 560px) { #canvas { width: 100%; } }
+  </style>
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="canvas" width="780" height="540"></canvas>
+  </div>
+  <div id="touch" aria-label="Touch controls">
+    <button data-key="left" aria-label="Turn left">◀</button>
+    <button data-key="up" aria-label="Thrust">▲</button>
+    <button data-key="right" aria-label="Turn right">▶</button>
+    <button data-key="space" aria-label="Fire">FIRE</button>
+  </div>
+  <script src="jquery-1.4.1.min.js"></script>
+  <script src="vector_battle_regular.typeface.js"></script>
+  <script src="ipad.js"></script>
+  <script src="game.js"></script>
+  <script>
+    // Touch overlay: drives the same KEY_STATUS map game.js already reads.
+    document.querySelectorAll('#touch button').forEach(function (btn) {
+      var key = btn.getAttribute('data-key');
+      var press = function (e) {
+        e.preventDefault();
+        window.gameStart = true;
+        KEY_STATUS[key] = true;
+        if (key === 'space') setTimeout(function () { KEY_STATUS.space = false; }, 140);
+      };
+      var release = function (e) {
+        e.preventDefault();
+        KEY_STATUS[key] = false;
+      };
+      btn.addEventListener('pointerdown', press);
+      btn.addEventListener('pointerup', release);
+      btn.addEventListener('pointercancel', release);
+      btn.addEventListener('pointerleave', release);
+    });
+    document.addEventListener('pointerdown', function () { window.gameStart = true; });
+  </script>
+</body>
+</html>
