@@ -307,10 +307,14 @@ function makeCustomer() {
       const mode = irnd(0, 3);
       if (mode === 0) c.rec.dob = c.dob.replace(/\/\d{4}$/, '/' + (parseInt(c.dob.slice(-4), 10) + irnd(2, 5)));
       else if (mode === 1) c.rec.addr = c.addr.replace(/^\d+/, m => String(Math.max(5, parseInt(m, 10) + irnd(20, 90))));
-      else if (mode === 2) c.rec.name = pick(FIRST) + ' ' + c.name.split(' ')[1];
+      else if (mode === 2) c.rec.name = pick(FIRST.filter(n => n !== c.name.split(' ')[0])) + ' ' + c.name.split(' ')[1];
       else { c.rec.note = 'NO RECORD ON FILE'; c.rec.name = '—'; c.rec.dob = '—'; c.rec.addr = '—'; }
     }
-    if (chosen.includes('answer')) c.wrongName = pick(FIRST) + ' ' + pick(LAST);
+    if (chosen.includes('answer')) {
+      let wn = c.name;
+      for (let i = 0; i < 24 && wn === c.name; i++) wn = pick(FIRST) + ' ' + pick(LAST);
+      c.wrongName = wn;
+    }
     /* doppelgangers barely blink */
     c.blinkAt = rnd(9, 16);
   }
