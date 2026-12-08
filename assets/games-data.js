@@ -1,6 +1,7 @@
 /* Generated from the previous hub build. Card data for the arcade. */
 window.__GAMES__=[
-["games/midnight-shift/","🌙","Midnight Shift","Night shift at a lonely gas station: check licences, county records and faces, and keep the doppelgangers out till 6 AM.","s"],
+["https://store.steampowered.com/app/3722330/Shift_At_Midnight/","🕛","Shift At Midnight (official)","The real game by Bun Muen: check paperwork, spot doppelgangers, board up and hide. Free official demo on Steam; full game $9.99.","e"],
+["games/midnight-shift/","🌙","Midnight Shift (browser tribute)","Fan-made browser take on the night shift: check licences, county records, faces, and keep the doppelgangers out till 6 AM.","s"],
 ["games/othello/","⚫","Othello","Reversi against the computer — flip discs, take corners and hold the board.","s"],
 ["games/sokoban/","📦","Sokoban","Push every crate onto its target without wedging one in a corner.","s"],
 ["games/tower-of-hanoi/","🗼","Tower of Hanoi","Move the whole stack to the last peg, one disk at a time.","s"],
@@ -170,7 +171,7 @@ window.__GAMES__=[
 window.__CATS__={
 '2-player':['Getaway Shootout','Boxhead 2Play','Rooftop Snipers','Fireboy & Watergirl','Bad Ice Cream','Tank Trouble 2','Basket Random','Boxing Random','Volley Random','12 Mini Battles','Basketball Stars','Basket Bros','Just Fall','Bad Ice Cream 2','Bad Ice Cream 3','Tube Jumpers'],
 'Racing':['PolyTrack','Moto X3M','Moto X3M Pool Party','Moto X3M Spooky','Moto X3M Winter','Drive Mad','Snow Rider 3D','Cluster Rush','Drift Hunters','Hill Climb Racing','Moto X3M 2','Aqua Park Slides','Cubefield'],
-'Horror':['Midnight Shift','Baldi\'s Basics','Pixel Jackpot'],
+'Horror':['Shift At Midnight (official)','Midnight Shift (browser tribute)','Baldi\'s Basics','Pixel Jackpot'],
 'Puzzle':['Mahjong','Tetris','2048','CircloO 2','The World\'s Hardest Game 2','Cookie Clicker','Snake','Google Snake','There Is No Game','Idle Breakout','Grindcraft','Hextris','BitLife','Sort the Court','Minesweeper','Flash Tetris','Impossible Quiz','Google Feud','Mini Putt','Sugar Sugar','Sugar Sugar 2','Sugar Sugar 3','Stickman Golf','Bloxors','Core Ball','Papa\'s Pizzeria','Papa\'s Burgeria','Factory Balls','Waterworks','Sand Game','Tiny Fishing','Align 4','Riddle School','Riddle School 2','Othello','Sokoban','Tower of Hanoi',],
 'Arcade':['Mykonos Island','Space Invaders','T-Rex Runner','Clumsy Bird','Prince of Persia','Pac-Man','Breakout','Bloons TD 5','Awesome Tanks 2','Stickman Hook','Stick Merge','Rabbit Samurai','N-GON','Doodle Jump','Flappy Bird','Elastic Man','Crossy Road','Flood Runner 4','Vex 4','Vex 2','Slope','Tunnel Rush','Geometry Dash','Temple Run 2','Happy Wheels','Stack','Minecraft Classic','Jetpack Joyride','Among Us','Duck Life 1','Duck Life 2','Duck Life 3','Geometry Dash Lite','Geometry Dash Neon','GeoGeo','Geometry Dash PS','Black Knight','Kitten Cannon','This Is The Only Level','Double Wires','Learn to Fly','Learn to Fly 2','Run 3','NS Shaft','Slope 2','Duke Nukem 2','Big Red Button','Bloons TD 2','Helicopter Game','Avalanche','Throw Rocks','Storm the House 2','Tactical Assassin 2','Endless War 3','Pong','Asteroids',],
 'Story':['A Dark Room'],
