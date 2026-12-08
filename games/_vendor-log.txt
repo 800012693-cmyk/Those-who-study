@@ -13,3 +13,6 @@ ok    tetris Aerolab/blockrain.js@ba6d4192370d2ce4f75ce31796f345eb5711b489
 ok    tetris player page written
 ok    mahjong danbeck/green-mahjong@80d94414f234bdbe12823bde71f239314d2688b4
 ok    mykonos boona13/mykonos-island-voxels@ca5faeea84fc7dc8e18a6b8e899f432884dfe831
+ok    fnaf-web souwell/Five-Nights-at-Freddys-Web@2e1a62425e1260900973b38780ea594051fb1630
+ok    fnaf-web public path -> ./
+ok    doors InvinciblePyro/DOORS@4fceea3bb0384da8f21468096a49f986f6be4d47
