@@ -8,3 +8,5 @@ Both were opened in a headless Chromium and played before listing:
 FNAF starts a night from the office (cameras, doors, power), Doors renders
 its torch-lit corridor and responds to movement. Touch this folder or the
 workflow file to re-run the vendoring.
+
+2026-12-08: first Pages deploy hit the 10 minute sync timeout; retried.
