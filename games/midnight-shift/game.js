@@ -75,8 +75,8 @@ const NIGHTS = [
   { quota: 55, dop: .30, pat: 27, len: 150, double: .10 },
   { quota: 80, dop: .42, pat: 25, len: 150, double: .20 },
   { quota: 105, dop: .52, pat: 23, len: 150, double: .32 },
-  { quota: 130, dop: .62, pat: 21, len: 150, double: .44 },
-  { quota: 150, dop: .72, pat: 19, len: 150, double: .56 }
+  { quota: 115, dop: .62, pat: 21, len: 150, double: .44 },
+  { quota: 135, dop: .72, pat: 19, len: 150, double: .56 }
 ];
 const QUESTIONS = [
   { q: 'Mind telling me your name?', k: 'name' },
@@ -102,11 +102,9 @@ function randomFace() {
 }
 const MUTS = [
   f => { f.hair = pick(HAIR.filter(h => h !== f.hair)); },
-  f => { f.eye = pick(EYE.filter(e => e !== f.eye)); },
   f => { f.glasses = !f.glasses; },
   f => { f.hat = !f.hat; },
   f => { f.w = f.w > 1 ? .84 : 1.16; },
-  f => { f.stubble = !f.stubble; },
   f => { f.hairStyle = (f.hairStyle + 1) % 3; }
 ];
 function mutateFace(f) { pick(MUTS)(f); }
@@ -403,15 +401,18 @@ function act(kind) {
     </div>`);
   } else if (kind === 'ask') {
     c.asked.talk = true;
-    const rows = QUESTIONS.map(qi => {
-      let a;
-      if (qi.k === 'name') {
-        a = c.isDoppel && c.tells && c.tells.includes('answer') && c.wrongName ? c.wrongName : c.name;
-      } else {
-        a = pick(qi.k === 'road' ? ROAD : LOCAL);
-      }
-      return `<q>${qi.q}</q><b>“${esc(a)}”</b>`;
-    }).join('');
+    if (!c.talk) {
+      c.talk = QUESTIONS.map(qi => {
+        let a;
+        if (qi.k === 'name') {
+          a = c.isDoppel && c.tells && c.tells.includes('answer') && c.wrongName ? c.wrongName : c.name;
+        } else {
+          a = pick(qi.k === 'road' ? ROAD : LOCAL);
+        }
+        return { q: qi.q, a };
+      });
+    }
+    const rows = c.talk.map(r => `<q>${r.q}</q><b>“${esc(r.a)}”</b>`).join('');
     panel('<div class="talk">' + rows + '</div>');
   } else if (kind === 'serve') {
     serve();
@@ -450,8 +451,9 @@ function turnAway() {
   const c = G.cur;
   if (!c) return;
   if (c.isDoppel) {
-    SFX.lose();
-    log('It stared for four seconds, then stepped back into the dark.');
+    SFX.deny();
+    G.take += 8;
+    log('It stared for four seconds, then stepped back into the dark. County handling fee +$8.');
     G.turned++;
     endCustomer();
     return;
@@ -566,7 +568,7 @@ function choreFail() {
 function nightCfg(n) {
   if (n <= NIGHTS.length) return Object.assign({}, NIGHTS[n - 1]);
   const over = n - NIGHTS.length;
-  return { quota: 150 + over * 25, dop: Math.min(.82, .72 + over * .02), pat: Math.max(15, 19 - over), len: 150, double: Math.min(.8, .56 + over * .04) };
+  return { quota: 135 + over * 25, dop: Math.min(.82, .72 + over * .02), pat: Math.max(15, 19 - over), len: 150, double: Math.min(.8, .56 + over * .04) };
 }
 
 function startNight(n) {
@@ -844,7 +846,7 @@ function scene(t, dt) {
 
 let last = performance.now(), lastHud = 0;
 function frame(now) {
-  const dt = Math.min((now - last) / 1000, .05);
+  const dt = Math.min((now - last) / 1000, .1);
   last = now;
   G.t += dt;
 
@@ -887,6 +889,7 @@ $('#rules').addEventListener('click', e => { if (e.target.id === 'rules') $('#ru
 $$('.acts .btn').forEach(b => b.addEventListener('click', () => act(b.dataset.act)));
 $('#chore').addEventListener('click', doChore);
 document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (G.phase !== 'play' || paused()) return;
   const map = { 1: 'id', 2: 'rec', 3: 'ask', 4: 'serve', 5: 'turn', 6: 'shoot' };
   if (map[e.key]) { e.preventDefault(); act(map[e.key]); }
