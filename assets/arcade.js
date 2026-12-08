@@ -99,6 +99,10 @@
     go.textContent = tag === 'e' ? '\u2197' : '\u2192';
 
     a.append(icon, body, go);
+    a.addEventListener('animationend', function () {
+      a.classList.remove('is-enter');
+      a.style.removeProperty('--d');
+    });
     frag.appendChild(a);
 
     cards.push({
@@ -108,6 +112,9 @@
     });
   });
   grid.appendChild(frag);
+
+  var statEl = document.getElementById('stat-games');
+  if (statEl) statEl.textContent = cards.length;
 
   /* chips */
   var chipEls = [];
@@ -122,7 +129,6 @@
       state.cat = value;
       apply(true);
       syncHash();
-      if (search) search.focus({ preventScroll: true });
     });
     chipBox.appendChild(b);
     chipEls.push(b);
@@ -131,7 +137,6 @@
   catNames.forEach(function (c) { addChip(c, c); });
 
   var state = { cat: '', q: '' };
-  var counts = { total: cards.length };
 
   function matches(card) {
     if (state.cat && card.cat !== state.cat) return false;
@@ -192,22 +197,32 @@
     }, 160);
   }
 
+  /* Returns true when the hash points at the arcade. Section anchors such as
+     #calculus are left alone; a bare #arcade clears the filter. */
   function readHash() {
     var h = location.hash.replace(/^#/, '');
-    if (!h) return;
-    var qs = h.indexOf('?') > -1 ? h.slice(h.indexOf('?') + 1) : (h.indexOf('arcade') === 0 ? '' : h);
-    if (!qs) return;
-    var params = new URLSearchParams(qs);
-    var cat = params.get('cat');
-    var term = params.get('q');
-    if (cat) {
-      var hit = catNames.filter(function (c) { return slug(c) === cat; })[0];
-      if (hit) state.cat = hit;
+    if (!h) return false;
+    if (h.indexOf('arcade') !== 0 && h.indexOf('=') === -1) return false;
+
+    state.cat = '';
+    state.q = '';
+    if (search) search.value = '';
+
+    var qs = h.indexOf('?') > -1 ? h.slice(h.indexOf('?') + 1) : (h === 'arcade' ? '' : h);
+    if (qs) {
+      var params = new URLSearchParams(qs);
+      var cat = params.get('cat');
+      var term = params.get('q');
+      if (cat) {
+        var hit = catNames.filter(function (c) { return slug(c) === cat; })[0];
+        if (hit) state.cat = hit;
+      }
+      if (term) {
+        state.q = term;
+        if (search) search.value = term;
+      }
     }
-    if (term) {
-      state.q = term;
-      if (search) search.value = term;
-    }
+    return h.indexOf('arcade') === 0;
   }
 
   if (search) {
@@ -239,12 +254,49 @@
     });
   }
 
-  readHash();
+  var deepLinked = readHash();
   apply(true);
+
+  /* A shared #arcade?cat=... link should land on the arcade, not the hero. */
+  if (deepLinked && location.hash.indexOf('?') > -1) {
+    var arcadeSection = document.getElementById('arcade');
+    if (arcadeSection) {
+      try {
+        arcadeSection.scrollIntoView({ block: 'start', behavior: reduce.matches ? 'auto' : 'smooth' });
+      } catch (e) {
+        arcadeSection.scrollIntoView();
+      }
+    }
+  }
+  /* Drop a filter the URL cannot honour, so the address bar never lies. */
+  if (deepLinked) syncHash();
 
   window.addEventListener('hashchange', function () {
     var before = state.cat + '\u0000' + state.q;
-    readHash();
+    var linked = readHash();
     if (state.cat + '\u0000' + state.q !== before) apply(true);
+    if (linked) syncHash();
+  });
+
+  /* Navigation fade: a plain left-click on a same-origin card fades the page
+     out for 140 ms before the next document loads. Modifier clicks, new-tab
+     cards and reduced-motion visitors navigate exactly as before. */
+  grid.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a.card') : null;
+    if (!a || e.defaultPrevented) return;
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target === '_blank' || root.classList.contains('is-leaving')) return;
+    var url;
+    try { url = new URL(a.href, location.href); } catch (err) { return; }
+    if (url.origin !== location.origin) return;
+    if (url.pathname === location.pathname && url.search === location.search) return;
+    if (reduce.matches) return;
+    e.preventDefault();
+    root.classList.add('is-leaving');
+    setTimeout(function () { location.href = a.href; }, 150);
+  });
+
+  window.addEventListener('pageshow', function () {
+    root.classList.remove('is-leaving');
   });
 })();
