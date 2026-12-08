@@ -1,0 +1,36 @@
+name: midnight shift rules
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/midnight5/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: midnight5
+  cancel-in-progress: false
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Apply the reviewed copy fix
+        run: python3 .github/midnight5/patch.py
+
+      - name: Commit
+        shell: bash
+        run: |
+          set -uo pipefail
+          git config user.name "those-who-study-vendor"
+          git config user.email "vendor@users.noreply.github.com"
+          git add games/midnight-shift/index.html
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -q -m "Midnight Shift: the how-to-play card now matches the real tells"
+          git push origin HEAD:main
