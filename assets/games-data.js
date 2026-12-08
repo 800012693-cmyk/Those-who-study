@@ -1,6 +1,6 @@
 /* Generated from the previous hub build. Card data for the arcade. */
 window.__GAMES__=[
-["https://store.steampowered.com/app/3722330/Shift_At_Midnight/","🕛","Shift At Midnight","The real game. Free Windows demo on Steam.","e"],
+["https://store.steampowered.com/app/4050060/Shift_At_Midnight_Multiplayer_Demo/","🕛","Shift At Midnight","The real game. Free Windows demo on Steam.","e"],
 ["games/othello/","⚫","Othello","Reversi against the computer — flip discs, take corners and hold the board.","s"],
 ["games/sokoban/","📦","Sokoban","Push every crate onto its target without wedging one in a corner.","s"],
 ["games/tower-of-hanoi/","🗼","Tower of Hanoi","Move the whole stack to the last peg, one disk at a time.","s"],
