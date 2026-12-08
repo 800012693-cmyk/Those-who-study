@@ -370,7 +370,7 @@ function updateHud() {
 /* ---------------- actions ---------------- */
 function act(kind) {
   const c = G.cur;
-  if (G.phase !== 'play') return;
+  if (G.phase !== 'play' || paused()) return;
   if (!c) { log('Nobody at the counter.'); SFX.deny(); return; }
   SFX.click();
   if (kind === 'id') {
@@ -439,7 +439,7 @@ function serve() {
   if (!c) return;
   if (c.isDoppel) {
     SFX.deny();
-    log('You took the money. It smiled all the way to the door.');
+    log('You took the money. The register did not move.');
     G.cur = null;
     startBreach();
     return;
@@ -553,7 +553,7 @@ function spawnChore() {
   updateHud();
 }
 function doChore() {
-  if (!G.chore) return;
+  if (!G.chore || paused()) return;
   G.chore = null;
   G.choreIn = rnd(16, 24);
   SFX.click();
@@ -887,14 +887,35 @@ function toggleMute() {
 }
 $('#muteBtn').addEventListener('click', toggleMute);
 $('#mute2').addEventListener('click', toggleMute);
-$('#help2').addEventListener('click', () => { SFX.click(); $('#rules').classList.toggle('show'); });
-$('#rulesClose').addEventListener('click', () => { SFX.click(); $('#rules').classList.remove('show'); });
-$('#rules').addEventListener('click', e => { if (e.target.id === 'rules') $('#rules').classList.remove('show'); });
+let rulesReturn = null;
+function rulesOpen() {
+  rulesReturn = document.activeElement;
+  $('#rules').classList.add('show');
+  $('#rulesClose').focus();
+}
+function rulesClose() {
+  $('#rules').classList.remove('show');
+  const back = rulesReturn && rulesReturn.focus ? rulesReturn : $('#help2');
+  if (back && back.offsetParent !== null) back.focus();
+  rulesReturn = null;
+}
+$('#help2').addEventListener('click', () => { SFX.click(); rulesOpen(); });
+$('#rulesClose').addEventListener('click', () => { SFX.click(); rulesClose(); });
+$('#rules').addEventListener('click', e => { if (e.target.id === 'rules') rulesClose(); });
+$('#rules').addEventListener('keydown', e => {
+  if (e.key !== 'Tab') return;
+  const f = $$('#rules button, #rules [href], #rules [tabindex]:not([tabindex="-1"])').filter(el => !el.disabled && el.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
 $$('.acts .btn').forEach(b => b.addEventListener('click', () => act(b.dataset.act)));
 $('#chore').addEventListener('click', doChore);
 document.addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
-  if (G.phase !== 'play' || paused()) return;
+  if (paused()) { if (e.key === 'Escape') { e.preventDefault(); rulesClose(); } return; }
+  if (G.phase !== 'play') return;
   const map = { 1: 'id', 2: 'rec', 3: 'ask', 4: 'serve', 5: 'turn', 6: 'shoot' };
   if (map[e.key]) { e.preventDefault(); act(map[e.key]); }
 });

@@ -126,10 +126,12 @@
   .rulesbox{max-width:560px; max-height:100%; display:flex; flex-direction:column; border:1px solid var(--line); background:#0a110d; padding:20px 22px; font-size:12.5px; line-height:1.95; color:#a9c6b4}
   .rulesbody{overflow-y:auto; overscroll-behavior:contain}
   @media (max-width:520px){ .rulesbox{padding:15px 16px; font-size:11.5px; line-height:1.72} .rulesbox h3{margin-bottom:7px} }
+  @media (max-width:360px){ .rulesbox{padding:12px 13px; font-size:10.5px; line-height:1.5} .rulesbox h3{margin-bottom:5px} }
   @media (max-height:420px) and (min-width:480px){ .rulesbox{max-width:660px; padding:14px 18px; font-size:11.5px; line-height:1.68} .rulesbox h3{margin-bottom:6px} .rulesbody{column-count:2; column-gap:20px} }
   .rulesbox h3{margin:0 0 10px; font-size:12px; letter-spacing:.2em; color:#dff7e7; text-transform:uppercase; font-weight:400}
   .rulesbox b{color:#e6fff0}
   .rulesbox .btn{margin-top:14px}
+  .btn:focus-visible,.iconbtn:focus-visible,.act:focus-visible,.chip:focus-visible{outline:2px solid #8ef0bd; outline-offset:2px}
 
   /* ---------- breach ---------- */
   #breach{background:radial-gradient(70% 60% at 50% 40%,#2a0a0a,#070303 70%); align-items:center; justify-content:center; position:relative; padding:20px; text-align:center}
@@ -177,15 +179,16 @@
 </head>
 <body>
 <div id="app">
-  <div id="rules">
+  <div id="rules" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
     <div class="rulesbox">
       <div class="rulesbody">
-      <h3>How to spot a doppelganger</h3>
+      <h3 id="rulesTitle">How to spot a doppelganger</h3>
       <b>One of these will be wrong &mdash; sometimes two.</b><br>
       <b>The photo.</b> Compare it with the face: hair colour, hairstyle, glasses, hat, width of the jaw.<br>
       <b>The record.</b> It will not match the licence &mdash; a different birth year, a different address number, a different first name, or no record at all.<br>
       <b>The name.</b> Ask. A person answers without thinking; an impostor says a name that is not on the licence.<br>
       If all three line up, serve them. If one does not, turn it away (the county pays $8) or shoot it. Shooting a person ends your shift.<br>
+      Turning away a real customer is a complaint &mdash; three in one night and corporate pulls the shift.<br>
       Your shift runs to 6:00 and you have to clear the night's quota to keep it. Miss an impostor and it comes back before dawn &mdash; board the windows fast.
       </div>
       <div><button class="btn primary" id="rulesClose">Got it</button></div>
@@ -208,7 +211,7 @@
       <b>1. Check the ID.</b> Name, date of birth, address, and the photo &mdash; hair, hairstyle, glasses, hat, jaw.<br>
       <b>2. Check the county record</b> on the terminal and compare it to the licence.<br>
       <b>3. Ask a question.</b> A person knows their own name.<br>
-      <b>4. Serve</b> the ones that add up. <b>Turn away</b> the ones that do not — the county pays a handling fee for every impostor you keep out.
+      <b>4. Serve</b> the ones that add up. <b>Turn away</b> the ones that do not — the county pays a handling fee for every impostor you keep out. Turn away a real customer and it counts as a complaint.
       <b>Shoot</b> only when you are certain — the bounty is bigger, but a mistake costs you the shift.<br>
       <b>5. Keep the shelves and the floor.</b> Ignore a spill and it eats into the night's takings.<br>
       Miss a doppelganger and it comes back before dawn. Board the windows when it does.
