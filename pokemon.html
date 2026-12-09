@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f4ef" id="theme-color">
+<title>Pokémon Clones — open-source games on GitHub | Those Who Study</title>
+<meta name="description" content="A checked shelf of 28 open-source Pokémon projects on GitHub: browser games, remakes, roguelites, MMOs, text RPGs, ROM-based engines and starter kits. Links and licences only; no Nintendo files hosted here.">
+<link rel="canonical" href="https://800012693-cmyk.github.io/Those-who-study/pokemon.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Those Who Study">
+<meta property="og:title" content="Pokémon Clones — open-source games on GitHub">
+<meta property="og:description" content="28 open-source Pokémon projects: play in the browser, build a remake, or start from an engine. Every repo and demo checked.">
+<meta property="og:url" content="https://800012693-cmyk.github.io/Those-who-study/pokemon.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Pokémon Clones — Those Who Study">
+<meta name="twitter:description" content="A checked shelf of open-source Pokémon games, remakes and engines on GitHub.">
+<link rel="icon" href="data:,">
+<script>
+(function () {
+  try {
+    var stored = localStorage.getItem('tws-theme');
+    var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    var meta = document.getElementById('theme-color');
+    if (meta) meta.setAttribute('content', dark ? '#0f1214' : '#f6f4ef');
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+<link rel="stylesheet" href="assets/hub.css?v=20261209">
+<link rel="stylesheet" href="assets/pokemon.css?v=20261209">
+</head>
+<body>
+<a class="skip" href="#play">Skip to the shelf</a>
+<div class="ambient" aria-hidden="true"><span></span><span></span></div>
+
+<header class="site-head">
+  <div class="shell head-row">
+    <a class="brand" href="index.html" aria-label="Those Who Study, back to the hub">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+      Those Who Study <small>hub</small>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="index.html#calculus">Calculus</a>
+      <a href="index.html#arcade">Arcade</a>
+      <a href="pokemon.html" aria-current="page"><span class="nav-full">Pokémon clones</span><span class="nav-short">Pokémon</span></a>
+    </nav>
+    <div class="head-tools">
+      <a class="ghost-btn" href="https://sites.google.com/view/calculusabbcf/home" rel="noopener">Notes</a>
+      <button class="ghost-btn theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme" title="Switch to dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"></path></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.4A8.2 8.2 0 0 1 9.6 4a8.4 8.4 0 1 0 10.4 10.4Z"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="shell">
+    <section class="hero poke-hero" aria-labelledby="hero-h">
+      <div class="hero-copy">
+        <p class="eyebrow">The shelf · open source</p>
+        <h1 id="hero-h">Pokémon,<br><em>rebuilt by everyone else.</em></h1>
+        <p class="lede">A checked shelf of open-source Pokémon projects on GitHub: browser games, faithful remakes, roguelites, MMOs, text RPGs, ROM-based engines and starter kits. Every link goes to the project's own repo or demo. Nothing from Nintendo is hosted here.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#play">Play something now</a>
+          <a class="btn" href="index.html#arcade">Back to the arcade <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <aside class="card-glass hero-aside" aria-label="Shelf at a glance">
+        <p class="glance-title">At a glance</p>
+        <div class="glance-row"><span>Projects catalogued</span><b id="stat-projects">28</b></div>
+        <div class="glance-row"><span>Playable in a browser</span><b id="stat-play">13</b></div>
+        <div class="glance-row"><span>Need a build, ROM or server</span><b id="stat-build">15</b></div>
+        <div class="glance-row"><span>Nintendo files hosted here</span><b>00</b></div>
+        <div class="glance-row"><span>Links checked</span><b>9 Dec 2026</b></div>
+      </aside>
+    </section>
+
+    <nav class="shelf-jump" aria-label="Jump to a kind of project">
+      <a href="#play">Play now <span>13</span></a>
+      <a href="#build">Build or download <span>11</span></a>
+      <a href="#engines">Engines &amp; kits <span>4</span></a>
+      <a href="#notes">Licences &amp; link check <span>→</span></a>
+    </nav>
+
+    <section id="play" aria-labelledby="play-h">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">No install</span>
+          <h2 id="play-h">Play in your browser</h2>
+        </div>
+        <p>These projects host their own builds. The play button opens the project's site in a new tab.</p>
+      </div>
+      <div class="clone-grid">
+
+        <article class="clone" data-demo="1">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">🎲</span>
+            <div class="clone-title"><h3>PokéRogue</h3><p class="clone-kind">Roguelite · Browser</p></div>
+            <span class="clone-lic">AGPL-3.0</span>
+          </div>
+          <p class="clone-desc">A browser roguelite: endless biomes, stacking items and boss fights with a new team each run.</p>
+          <p class="clone-note">Playable now at pokerogue.net.</p>
+          <div class="clone-actions">
+            <a class="btn primary clone-play" href="https://pokerogue.net/" target="_blank" rel="noopener">Play <span aria-hidden="true">↗</span></a>
+            <a class="clone-repo" href="https://github.com/pagefaultgames/pokerogue" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="clone" data-demo="1">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">🐉</span>
+            <div class="clone-title"><h3>PMD Online</h3><p class="clone-kind">Multiplayer · Browser</p></div>
+            <span class="clone-lic">GPL-3.0</span>
+          </div>
+          <p class="clone-desc">A Mystery Dungeon-style co-op game for up to eight players, in the browser.</p>
+          <p class="clone-note">Playable now at pmd-online.com.</p>
+          <div class="clone-actions">
+            <a class="btn primary clone-play" href="https://pmd-online.com/" target="_blank" rel="noopener">Play <span aria-hidden="true">↗</span></a>
+            <a class="clone-repo" href="https://github.com/brother-bill/pmd-online" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="clone" data-demo="1">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">⚔️</span>
+            <div class="clone-title"><h3>Pokémon Showdown</h3><p class="clone-kind">Battle simulator · Browser</p></div>
+            <span class="clone-lic">MIT</span>
+          </div>
+          <p class="clone-desc">The long-running competitive battle simulator, with singles, doubles and every generation.</p>
+          <p class="clone-note">Playable now at play.pokemonshowdown.com.</p>
+          <div class="clone-actions">
+            <a class="btn primary clone-play" href="https://play.pokemonshowdown.com/" target="_blank" rel="noopener">Play <span aria-hidden="true">↗</span></a>
+            <a class="clone-repo" href="https://github.com/smogon/pokemon-showdown" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="clone" data-demo="1">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">🔴</span>
+            <div class="clone-title"><h3>Pokémon Claude Red</h3><p class="clone-kind">Faithful remake · Browser</p></div>
+            <span class="clone-lic is-none">No licence file</span>
+          </div>
+          <p class="clone-desc">A from-scratch Red remake where every sprite, tile and song is drawn or played by code.</p>
+          <p class="clone-note">Playable now at claudered.dev.</p>
+          <div class="clone-actions">
+            <a class="btn primary clone-play" href="https://claudered.dev/" target="_blank" rel="noopener">Play <span aria-hidden="true">↗</span></a>
+            <a class="clone-repo" href="https://github.com/levy-street/pokemon-claude-red" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="clone" data-demo="1">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">📺</span>
+            <div class="clone-title"><h3>FullScreenPokemon</h3><p class="clone-kind">Faithful remake · Browser</p></div>
+            <span class="clone-lic">MIT</span>
+          </div>
+          <p class="clone-desc">An HTML5 remake of the original game, expanded for modern browsers.</p>
+          <p class="clone-note">Playable now at fullscreenpokemon.com.</p>
+          <div class="clone-actions">
+            <a class="btn primary clone-play" href="https://fullscreenpokemon.com/" target="_blank" rel="noopener">Play <span aria-hidden="true">↗</span></a>
+            <a class="clone-repo" href="https://github.com/FullScreenShenanigans/FullScreenPokemon" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="clone" data-demo="1">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">⌨️</span>
+            <div class="clone-title"><h3>pokered.ts</h3><p class="clone-kind">Faithful remake · Browser</p></div>
+            <span class="clone-lic is-none">No licence file</span>
+          </div>
+          <p class="clone-desc">A work-in-progress TypeScript rewrite of Red that runs on canvas, not an emulator.</p>
+          <p class="clone-note">Playable now on GitHub Pages.</p>
+          <div class="clone-actions">
+            <a class="btn primary clone-play" href="https://mattbruv.github.io/pokered.ts/" target="_blank" rel="noopener">Play <span aria-hidden="true">↗</span></a>
+            <a class="clone-repo" href="https://github.com/mattbruv/pokered.ts" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="clone" data-demo="1">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">🗺️</span>
+            <div class="clone-title"><h3>Pokémon by ManaJBin</h3><p class="clone-kind">Mini RPG · Browser</p></div>
+            <span class="clone-lic">MIT</span>
+          </div>
+          <p class="clone-desc">A small canvas RPG with a tile world, NPC dialogue and animated turn-based battles.</p>
+          <p class="clone-note">Playable now on GitHub Pages.</p>
+          <div class="clone-actions">
+            <a class="btn primary clone-play" href="https://manajbin.github.io/pokemon/" target="_blank" rel="noopener">Play <span aria-hidden="true">↗</span></a>
+            <a class="clone-repo" href="https://github.com/ManaJBin/pokemon" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="clone" data-demo="1">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">🕹️</span>
+            <div class="clone-title"><h3>Pixelmon Retro</h3><p class="clone-kind">Faithful remake · Browser</p></div>
+            <span class="clone-lic is-none">No licence file</span>
+          </div>
+          <p class="clone-desc">A Gen 1-inspired browser game with all 151 species, gyms, trading and PvP.</p>
+          <p class="clone-note">Playable now on Vercel.</p>
+          <div class="clone-actions">
+            <a class="btn primary clone-play" href="https://pixelmon-retro-al1o.vercel.app/" target="_blank" rel="noopener">Play <span aria-hidden="true">↗</span></a>
+            <a class="clone-repo" href="https://github.com/ASHIT2007/Pixelmon_retro" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="clone" data-demo="1">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">🎮</span>
+            <div class="clone-title"><h3>MP3 Basic Pokémon Clone</h3><p class="clone-kind">Mini clone · Browser</p></div>
+            <span class="clone-lic">MIT</span>
+          </div>
+          <p class="clone-desc">A compact JavaScript clone: one town, tall-grass battles and NPC dialogue.</p>
+          <p class="clone-note">Playable now on GitHub Pages.</p>
+          <div class="clone-actions">
+            <a class="btn primary clone-play" href="https://mateo-wallace.github.io/MP3-Basic-Pokemon-Clone/" target="_blank" rel="noopener">Play <span aria-hidden="true">↗</span></a>
+            <a class="clone-repo" href="https://github.com/Mateo-Wallace/MP3-Basic-Pokemon-Clone" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="clone" data-demo="1">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">🧩</span>
+            <div class="clone-title"><h3>pokemonJS</h3><p class="clone-kind">Mini clone · Browser</p></div>
+            <span class="clone-lic is-none">No licence file</span>
+          </div>
+          <p class="clone-desc">A 2015 vanilla-JavaScript fan game built on HTML5 canvas.</p>
+          <p class="clone-note">Playable now on GitHub Pages.</p>
+          <div class="clone-actions">
+            <a class="btn primary clone-play" href="https://matehickey.github.io/pokemonJS/" target="_blank" rel="noopener">Play <span aria-hidden="true">↗</span></a>
+            <a class="clone-repo" href="https://github.com/matEhickey/pokemonJS" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="clone" data-demo="1">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">🌿</span>
+            <div class="clone-title"><h3>OpenSinnoh</h3><p class="clone-kind">ROM-based engine · Browser</p></div>
+            <span class="clone-lic">MIT</span>
+          </div>
+          <p class="clone-desc">A browser engine that plays Platinum from your own ROM, with a short original demo.</p>
+          <p class="clone-note">Play the demo now; the full game needs your own Platinum ROM.</p>
+          <div class="clone-actions">
+            <a class="btn primary clone-play" href="https://play.opensinnoh.com/" target="_blank" rel="noopener">Play <span aria-hidden="true">↗</span></a>
+            <a class="clone-repo" href="https://github.com/DennisSnijder/open-sinnoh" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="clone" data-demo="1">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">🦀</span>
+            <div class="clone-title"><h3>open-pokered</h3><p class="clone-kind">Faithful remake · Browser</p></div>
+            <span class="clone-lic">MIT (code)</span>
+          </div>
+          <p class="clone-desc">A Rust rewrite of Red that runs in the browser, on GBA and in a terminal.</p>
+          <p class="clone-note">Playable now on GitHub Pages. The licence covers the code only.</p>
+          <div class="clone-actions">
+            <a class="btn primary clone-play" href="https://liuyanghejerry.github.io/open-pokered/" target="_blank" rel="noopener">Play <span aria-hidden="true">↗</span></a>
+            <a class="clone-repo" href="https://github.com/liuyanghejerry/open-pokered" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="clone" data-demo="1">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">📱</span>
+            <div class="clone-title"><h3>Pokémon JS</h3><p class="clone-kind">Faithful remake · Browser</p></div>
+            <span class="clone-lic">MIT</span>
+          </div>
+          <p class="clone-desc">A faithful React and TypeScript Red/Blue recreation with a Game Boy-style interface.</p>
+          <p class="clone-note">Playable now on the project's Firebase build.</p>
+          <div class="clone-actions">
+            <a class="btn primary clone-play" href="https://gameboy-52d09.web.app/" target="_blank" rel="noopener">Play <span aria-hidden="true">↗</span></a>
+            <a class="clone-repo" href="https://github.com/chase-manning/pokemon-js" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="build" aria-labelledby="build-h">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Bring your own setup</span>
+          <h2 id="build-h">Build, patch or download</h2>
+        </div>
+        <p>No hosted demo. Each card says what you need: a build tool, an emulator, a ROM or a server.</p>
+      </div>
+      <div class="clone-grid">
+
+        <article class="clone">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">🌾</span>
+            <div class="clone-title"><h3>Pokémon — Kanto</h3><p class="clone-kind">Faithful remake · No build step</p></div>
+            <span class="clone-lic is-none">No licence file</span>
+          </div>
+          <p class="clone-desc">The whole of Kanto in vanilla JavaScript: 132 maps, 151 species and no build step.</p>
+          <p class="clone-note is-build">No live demo. Download the repo and open index.html.</p>
+          <div class="clone-actions">
+            <a class="clone-repo" href="https://github.com/peach231/pokemon-kanto" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="clone">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">🎲</span>
+            <div class="clone-title"><h3>Pokémon Red Rogue</h3><p class="clone-kind">Roguelite · ROM patch</p></div>
+            <span class="clone-lic is-none">No licence file</span>
+          </div>
+          <p class="clone-desc">A roguelike patch for Red, Blue or Yellow: random gyms, rarity-based catches and permadeath runs.</p>
+          <p class="clone-note is-build">No live demo. Build the patch from the repo and apply it to your own ROM.</p>
+          <div class="clone-actions">
+            <a class="clone-repo" href="https://github.com/JSsixtyfour/redrogue" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="clone">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">🧪</span>
+            <div class="clone-title"><h3>pokerecomp</h3><p class="clone-kind">Native reimplementation · ROM</p></div>
+            <span class="clone-lic">MIT</span>
+          </div>
+          <p class="clone-desc">A native Godot reimplementation of Red through Crystal; bring your own ROM.</p>
+          <p class="clone-note is-build">No browser demo. Download a build for desktop, phone or Switch.</p>
+          <div class="clone-actions">
+            <a class="clone-repo" href="https://github.com/Decryptu/pokerecomp" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="clone">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">🔥</span>
+            <div class="clone-title"><h3>Pokémon FireLeaf</h3><p class="clone-kind">Faithful remake · Godot</p></div>
+            <span class="clone-lic">MIT (code)</span>
+          </div>
+          <p class="clone-desc">An early Godot 4 remake of FireRed and LeafGreen.</p>
+          <p class="clone-note is-build">No live demo. Build it in Godot 4. The code is MIT; the assets are not.</p>
+          <div class="clone-actions">
+            <a class="clone-repo" href="https://github.com/SlayHorizon/pokemon-fireleaf-godot" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="clone">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">👥</span>
+            <div class="clone-title"><h3>Pokémon Red Online</h3><p class="clone-kind">Co-op remake · Godot</p></div>
+            <span class="clone-lic is-none">No licence file</span>
+          </div>
+          <p class="clone-desc">A two-player co-op Red remake in Godot, with the full story and 222 maps.</p>
+          <p class="clone-note is-build">No live demo. Build it in Godot; the menus are Korean.</p>
+          <div class="clone-actions">
+            <a class="clone-repo" href="https://github.com/gyupro/poketmon_game" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="clone">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">☢️</span>
+            <div class="clone-title"><h3>Project Uranium Godot</h3><p class="clone-kind">Fan game · Godot</p></div>
+            <span class="clone-lic">MIT</span>
+          </div>
+          <p class="clone-desc">A Godot reimplementation of Pokémon Uranium; assets come from the original game.</p>
+          <p class="clone-note is-build">No live demo. Build it and supply the original game's assets.</p>
+          <div class="clone-actions">
+            <a class="clone-repo" href="https://github.com/acedogblast/Project-Uranium-Godot" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="clone">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">🏟️</span>
+            <div class="clone-title"><h3>PokeBrawl</h3><p class="clone-kind">3D battles · Godot</p></div>
+            <span class="clone-lic">MIT (code)</span>
+          </div>
+          <p class="clone-desc">Real-time 3D battles in Godot with ten Pokémon, against AI or a friend online.</p>
+          <p class="clone-note is-build">No browser demo. Download the Windows build from Releases.</p>
+          <div class="clone-actions">
+            <a class="clone-repo" href="https://github.com/xjoje6/PokeBrawl" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="clone">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">📝</span>
+            <div class="clone-title"><h3>Pokémon Text Adventure</h3><p class="clone-kind">Text RPG · Browser</p></div>
+            <span class="clone-lic is-none">No licence file</span>
+          </div>
+          <p class="clone-desc">A Chinese-language text RPG through Kanto with 400+ moves and local saves.</p>
+          <p class="clone-note is-build">No hosted demo. Download the repo and open index.html.</p>
+          <div class="clone-actions">
+            <a class="clone-repo" href="https://github.com/kilng235/pokemon-text-game" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="clone">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">🌐</span>
+            <div class="clone-title"><h3>PokéMMO</h3><p class="clone-kind">MMO · Self-hosted</p></div>
+            <span class="clone-lic">MIT</span>
+          </div>
+          <p class="clone-desc">A browser MMO skeleton with Pixi.js maps, chat and JWT accounts; self-host the server.</p>
+          <p class="clone-note is-build">No hosted demo. Run the client and server yourself.</p>
+          <div class="clone-actions">
+            <a class="clone-repo" href="https://github.com/beater-studios/pokemmo" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="clone">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">🕶️</span>
+            <div class="clone-title"><h3>ORAS MMO</h3><p class="clone-kind">MMO · Emulator</p></div>
+            <span class="clone-lic">MIT</span>
+          </div>
+          <p class="clone-desc">A self-hosted MMO layer for Omega Ruby and Alpha Sapphire on the Azahar emulator.</p>
+          <p class="clone-note is-build">No hosted demo. Needs the Azahar emulator and your own ORAS ROM.</p>
+          <div class="clone-actions">
+            <a class="clone-repo" href="https://github.com/SamuTecYT/ORAS-MMO" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="clone">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">🧰</span>
+            <div class="clone-title"><h3>Pokémon Essentials MMO Kit</h3><p class="clone-kind">MMO kit · RPG Maker XP</p></div>
+            <span class="clone-lic">CC BY-NC-SA 4.0</span>
+          </div>
+          <p class="clone-desc">A plugin and Ruby server that turn Pokémon Essentials into a small MMO.</p>
+          <p class="clone-note is-build">No demo. Needs Pokémon Essentials and a Ruby/PostgreSQL server.</p>
+          <div class="clone-actions">
+            <a class="clone-repo" href="https://github.com/SamDreamsMaker/pokemon-essentials-mmo-kit" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="engines" aria-labelledby="engines-h">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Make your own</span>
+          <h2 id="engines-h">Engines and starter kits</h2>
+        </div>
+        <p>Frameworks and bases for people building a Pokémon-style game, not games you can play today.</p>
+      </div>
+      <div class="clone-grid">
+
+        <article class="clone">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">🛠️</span>
+            <div class="clone-title"><h3>Pokémon Essentials</h3><p class="clone-kind">Engine · RPG Maker XP</p></div>
+            <span class="clone-lic">CC BY-NC-SA 4.0</span>
+          </div>
+          <p class="clone-desc">The long-running RPG Maker XP toolkit behind most Pokémon fan games.</p>
+          <p class="clone-note is-build">No demo. Needs RPG Maker XP and a new project built on top.</p>
+          <div class="clone-actions">
+            <a class="clone-repo" href="https://github.com/Maruno17/pokemon-essentials" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="clone">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">🧱</span>
+            <div class="clone-title"><h3>Pokémon Unity</h3><p class="clone-kind">Engine · Unity</p></div>
+            <span class="clone-lic">BSD-3-Clause</span>
+          </div>
+          <p class="clone-desc">A Unity framework for building Pokémon-style RPGs, with battle and overworld systems.</p>
+          <p class="clone-note is-build">No demo. Open the project in Unity.</p>
+          <div class="clone-actions">
+            <a class="clone-repo" href="https://github.com/compf/PokemonUnity" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="clone">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">🏗️</span>
+            <div class="clone-title"><h3>pokeemerald-expansion</h3><p class="clone-kind">ROM-hack base · GBA</p></div>
+            <span class="clone-lic is-none">No licence file</span>
+          </div>
+          <p class="clone-desc">A GBA ROM-hack base built on pokeemerald, with modern mechanics and quality-of-life features.</p>
+          <p class="clone-note is-build">No demo. Build a GBA ROM from the source.</p>
+          <div class="clone-actions">
+            <a class="clone-repo" href="https://github.com/rh-hideout/pokeemerald-expansion" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="clone">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">⚙️</span>
+            <div class="clone-title"><h3>pkmn/engine</h3><p class="clone-kind">Battle engine · Zig</p></div>
+            <span class="clone-lic">MIT</span>
+          </div>
+          <p class="clone-desc">A fast Zig battle engine that aims to match Showdown's behaviour.</p>
+          <p class="clone-note is-build">No demo. A library for battle tools and AI.</p>
+          <div class="clone-actions">
+            <a class="clone-repo" href="https://github.com/pkmn/engine" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="notes" class="shelf-notes" aria-labelledby="notes-h">
+      <div class="sec-head">
+        <div>
+          <span class="kicker">Read this first</span>
+          <h2 id="notes-h">What this shelf is, and is not</h2>
+        </div>
+      </div>
+      <div class="notes-grid">
+        <article class="note-card">
+          <h3>Links only</h3>
+          <p>This page is a catalogue. It stores no ROMs, sprites, music or game data. Every play button opens the project's own site in a new tab. The hub is not affiliated with Nintendo, Game Freak, Creatures or The Pokémon Company.</p>
+        </article>
+        <article class="note-card">
+          <h3>Licences stay with their projects</h3>
+          <p>Each card shows the licence the repo states. “No licence file” means the code is source-available, not open source: ask the author before you reuse it. A licence covers the code, not the Pokémon characters or assets.</p>
+        </article>
+        <article class="note-card">
+          <h3>Checked on 9 December 2026</h3>
+          <p>Every repo and demo below answered when checked. Red Rogue's patcher page returned 404, so only its repo is linked. If a project moves, the GitHub link is the stable one.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="shell foot-row">
+    <span>Those Who Study — calculus notes, a browser arcade and an open-source Pokémon shelf.</span>
+    <span><a href="index.html">Hub</a> · <a href="index.html#arcade">Games</a> · <a href="pokemon.html">Pokémon clones</a> · <a href="https://sites.google.com/view/calculusabbcf/home" rel="noopener">Calculus notes</a></span>
+  </div>
+</footer>
+
+<script src="assets/arcade.js" defer></script>
+<script>
+(function () {
+  var cards = document.querySelectorAll('.clone');
+  var play = document.querySelectorAll('.clone[data-demo="1"]');
+  function set(id, value) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = value;
+  }
+  set('stat-projects', cards.length);
+  set('stat-play', play.length);
+  set('stat-build', cards.length - play.length);
+})();
+</script>
+</body>
+</html>
