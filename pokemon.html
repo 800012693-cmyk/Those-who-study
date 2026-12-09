@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f4ef" id="theme-color">
-<title>Pokémon Clones — open-source games on GitHub | Those Who Study</title>
-<meta name="description" content="A checked shelf of 28 open-source Pokémon projects on GitHub: browser games, remakes, roguelites, MMOs, text RPGs, ROM-based engines and starter kits. Links and licences only; no Nintendo files hosted here.">
+<title>Pokémon Clones — open-source &amp; source-available games on GitHub | Those Who Study</title>
+<meta name="description" content="A checked shelf of 28 open-source and source-available Pokémon projects on GitHub: browser games, remakes, roguelites, MMOs, text RPGs, ROM-based engines and starter kits. Links and licences only; no Nintendo files hosted here.">
 <link rel="canonical" href="https://800012693-cmyk.github.io/Those-who-study/pokemon.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Those Who Study">
-<meta property="og:title" content="Pokémon Clones — open-source games on GitHub">
-<meta property="og:description" content="28 open-source Pokémon projects: play in the browser, build a remake, or start from an engine. Every repo and demo checked.">
+<meta property="og:title" content="Pokémon Clones — open-source &amp; source-available games on GitHub">
+<meta property="og:description" content="28 open-source and source-available Pokémon projects: play in the browser, build a remake, or start from an engine. Every repo and demo checked.">
 <meta property="og:url" content="https://800012693-cmyk.github.io/Those-who-study/pokemon.html">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Pokémon Clones — Those Who Study">
-<meta name="twitter:description" content="A checked shelf of open-source Pokémon games, remakes and engines on GitHub.">
+<meta name="twitter:description" content="A checked shelf of open-source and source-available Pokémon games, remakes and engines on GitHub.">
 <link rel="icon" href="data:,">
 <script>
 (function () {
@@ -30,6 +30,7 @@
 })();
 </script>
 <link rel="stylesheet" href="assets/hub.css?v=20261209">
+<link rel="stylesheet" href="assets/nav.css?v=20261209">
 <link rel="stylesheet" href="assets/pokemon.css?v=20261209">
 </head>
 <body>
@@ -61,9 +62,9 @@
   <div class="shell">
     <section class="hero poke-hero" aria-labelledby="hero-h">
       <div class="hero-copy">
-        <p class="eyebrow">The shelf · open source</p>
+        <p class="eyebrow">The shelf · open &amp; source-available</p>
         <h1 id="hero-h">Pokémon,<br><em>rebuilt by everyone else.</em></h1>
-        <p class="lede">A checked shelf of open-source Pokémon projects on GitHub: browser games, faithful remakes, roguelites, MMOs, text RPGs, ROM-based engines and starter kits. Every link goes to the project's own repo or demo. Nothing from Nintendo is hosted here.</p>
+        <p class="lede">A checked shelf of open-source and source-available Pokémon projects on GitHub: browser games, faithful remakes, roguelites, MMOs, text RPGs, ROM-based engines and starter kits. Every link goes to the project's own repo or demo. Nothing from Nintendo is hosted here.</p>
         <div class="hero-actions">
           <a class="btn primary" href="#play">Play something now</a>
           <a class="btn" href="index.html#arcade">Back to the arcade <span aria-hidden="true">→</span></a>
@@ -72,21 +73,21 @@
       <aside class="card-glass hero-aside" aria-label="Shelf at a glance">
         <p class="glance-title">At a glance</p>
         <div class="glance-row"><span>Projects catalogued</span><b id="stat-projects">28</b></div>
-        <div class="glance-row"><span>Playable in a browser</span><b id="stat-play">13</b></div>
-        <div class="glance-row"><span>Need a build, ROM or server</span><b id="stat-build">15</b></div>
+        <div class="glance-row"><span>Playable in a browser</span><b id="stat-play">12</b></div>
+        <div class="glance-row"><span>Need a build, ROM or server</span><b id="stat-build">16</b></div>
         <div class="glance-row"><span>Nintendo files hosted here</span><b>00</b></div>
         <div class="glance-row"><span>Links checked</span><b>9 Dec 2026</b></div>
       </aside>
     </section>
 
     <nav class="shelf-jump" aria-label="Jump to a kind of project">
-      <a href="#play">Play now <span>13</span></a>
-      <a href="#build">Build or download <span>11</span></a>
-      <a href="#engines">Engines &amp; kits <span>4</span></a>
+      <a href="#play">Play now <span id="jump-play">12</span></a>
+      <a href="#build">Build or download <span id="jump-build">12</span></a>
+      <a href="#engines">Engines &amp; kits <span id="jump-engines">4</span></a>
       <a href="#notes">Licences &amp; link check <span>→</span></a>
     </nav>
 
-    <section id="play" aria-labelledby="play-h">
+    <section id="play" aria-labelledby="play-h" tabindex="-1">
       <div class="sec-head">
         <div>
           <span class="kicker">No install</span>
@@ -149,20 +150,6 @@
           <div class="clone-actions">
             <a class="btn primary clone-play" href="https://claudered.dev/" target="_blank" rel="noopener">Play <span aria-hidden="true">↗</span></a>
             <a class="clone-repo" href="https://github.com/levy-street/pokemon-claude-red" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-
-        <article class="clone" data-demo="1">
-          <div class="clone-head">
-            <span class="clone-icon" aria-hidden="true">📺</span>
-            <div class="clone-title"><h3>FullScreenPokemon</h3><p class="clone-kind">Faithful remake · Browser</p></div>
-            <span class="clone-lic">MIT</span>
-          </div>
-          <p class="clone-desc">An HTML5 remake of the original game, expanded for modern browsers.</p>
-          <p class="clone-note">Playable now at fullscreenpokemon.com.</p>
-          <div class="clone-actions">
-            <a class="btn primary clone-play" href="https://fullscreenpokemon.com/" target="_blank" rel="noopener">Play <span aria-hidden="true">↗</span></a>
-            <a class="clone-repo" href="https://github.com/FullScreenShenanigans/FullScreenPokemon" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </article>
 
@@ -290,6 +277,19 @@
         <p>No hosted demo. Each card says what you need: a build tool, an emulator, a ROM or a server.</p>
       </div>
       <div class="clone-grid">
+
+        <article class="clone">
+          <div class="clone-head">
+            <span class="clone-icon" aria-hidden="true">📺</span>
+            <div class="clone-title"><h3>FullScreenPokemon</h3><p class="clone-kind">Faithful remake · No live demo</p></div>
+            <span class="clone-lic">MIT</span>
+          </div>
+          <p class="clone-desc">An HTML5 remake of the original game, expanded for modern browsers.</p>
+          <p class="clone-note is-build">No live demo. The 2015 test release was taken down; build it from the repo.</p>
+          <div class="clone-actions">
+            <a class="clone-repo" href="https://github.com/FullScreenShenanigans/FullScreenPokemon" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
 
         <article class="clone">
           <div class="clone-head">
@@ -529,7 +529,7 @@
 
 <footer class="site-foot">
   <div class="shell foot-row">
-    <span>Those Who Study — calculus notes, a browser arcade and an open-source Pokémon shelf.</span>
+    <span>Those Who Study — calculus notes, a browser arcade and an open-source and source-available Pokémon shelf.</span>
     <span><a href="index.html">Hub</a> · <a href="index.html#arcade">Games</a> · <a href="pokemon.html">Pokémon clones</a> · <a href="https://sites.google.com/view/calculusabbcf/home" rel="noopener">Calculus notes</a></span>
   </div>
 </footer>
@@ -546,6 +546,9 @@
   set('stat-projects', cards.length);
   set('stat-play', play.length);
   set('stat-build', cards.length - play.length);
+  set('jump-play', play.length);
+  set('jump-build', document.querySelectorAll('#build .clone').length);
+  set('jump-engines', document.querySelectorAll('#engines .clone').length);
 })();
 </script>
 </body>
