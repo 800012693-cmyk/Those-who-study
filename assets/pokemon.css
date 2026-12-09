@@ -1,10 +1,9 @@
 /* Those Who Study — the Pokémon clones shelf.
    Reuses the hub tokens and motion rules; adds only the catalogue cards. */
 
-.nav-short { display: none; }
-
 .poke-hero h1 { max-width: 16ch; }
 .poke-hero .lede { max-width: 52ch; }
+#play:focus { outline: none; }
 
 .shelf-jump {
   display: flex; flex-wrap: wrap; gap: 8px;
@@ -98,14 +97,10 @@
   .notes-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 620px) {
-  .brand { white-space: nowrap; }
-  .site-nav .nav-full { display: none; }
-  .site-nav .nav-short { display: inline; }
   .clone-grid { grid-template-columns: 1fr; }
   .clone { padding: 16px; }
   .clone-head { flex-wrap: wrap; }
   .clone-lic { margin-left: 54px; }
-  .site-nav a[href="index.html#calculus"] { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .clone:hover, .clone:hover .clone-icon, .shelf-jump a:hover { transform: none !important; }

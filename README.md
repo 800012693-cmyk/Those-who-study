@@ -10,7 +10,7 @@ Only for those who study and not game.
 - [Hollow Knight — JavaScript build](https://cameronorr2011-beep.github.io/hollow-knight-js/)
 
 ## 🧬 Pokémon clones
-- [Open-source Pokémon shelf](https://800012693-cmyk.github.io/Those-who-study/pokemon.html) — 28 checked GitHub projects: browser games, remakes, roguelites, MMOs, text RPGs, ROM-based engines and starter kits. Links and licences only; no Nintendo files are hosted here.
+- [Open-source and source-available Pokémon shelf](https://800012693-cmyk.github.io/Those-who-study/pokemon.html) — 28 checked GitHub projects: browser games, remakes, roguelites, MMOs, text RPGs, ROM-based engines and starter kits. Links and licences only; no Nintendo files are hosted here.
 
 ## 🕹️ Self-hosted arcade
 - [Arcade hub](https://800012693-cmyk.github.io/Those-who-study/) — 165 browser games, no accounts or installs

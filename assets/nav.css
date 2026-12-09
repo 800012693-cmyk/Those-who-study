@@ -1,0 +1,22 @@
+/* Shared header: short nav label on phones and a fit at 320px. */
+.nav-short { display: none; }
+
+@media (max-width: 620px) {
+  .brand { white-space: nowrap; }
+  .site-nav .nav-full { display: none; }
+  .site-nav .nav-short { display: inline; }
+  .site-nav a[href="index.html#calculus"],
+  .site-nav a[href="index.html#faq"] { display: none; }
+}
+
+@media (max-width: 380px) {
+  .brand-mark { display: none; }
+  .shell { width: calc(100% - 24px); }
+  .head-row { gap: 8px; }
+  .site-nav { gap: 10px; }
+}
+
+@media (max-width: 340px) {
+  .site-nav a[href="#arcade"],
+  .site-nav a[href="index.html#arcade"] { display: none; }
+}
