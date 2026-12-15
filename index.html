@@ -20,7 +20,7 @@
 (function () {
   try {
     var stored = localStorage.getItem('tws-theme');
-    var dark = stored ? stored === 'dark' : !window.matchMedia('(prefers-color-scheme: light)').matches;
+    var dark = stored ? stored === 'dark' : true;
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     var meta = document.getElementById('theme-color');
     if (meta) meta.setAttribute('content', dark ? '#07070f' : '#f3f1fc');
