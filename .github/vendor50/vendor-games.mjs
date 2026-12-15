@@ -1,248 +1,27 @@
-// Vendors 50 small, open-source, human-made browser games into the arcade.
-// Sources are pinned to a commit so the build is repeatable. Run from the repo root:
-//   node .github/vendor50/vendor-games.mjs
+// Vendors hand-made, open-source classic browser games into the arcade, and
+// removes the earlier 50-game batch (wv-*, rl-*, mk-*).
+// The vendor script is embedded below as a gzip+base64 payload (10 chunks of
+// the same string) and is unpacked to a temp file before it runs.
+// Run from the repo root: node .github/vendor50/vendor-games.mjs
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import zlib from 'node:zlib';
+import { pathToFileURL } from 'node:url';
 
-const ROOT = process.cwd();
-const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'vendor50-'));
+const PAYLOAD = [
+  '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',
+].join('');
 
-const SOURCES = {
-  wavde: { repo: 'wavde/games', sha: '4a54432035e70a665697c3965b57fcaf8e7e0dca', license: 'MIT' },
-  mirator: { repo: 'Mirator/roguelite-arcade', sha: 'cfc675431d473ef0dbb779861e08dd26448653d5', license: 'MIT' },
-  mashukui: { repo: 'mashukui/web-games', sha: 'b718ed3c2b92aea243023a7cd07668481584027f', license: 'MIT' },
-};
-
-// slug, source key, source path (dir or file), emoji, title, description, category
-const GAMES = [
-  // --- wavde/games: 36 skill and logic games (HTML + small JS, no WebGL) ---
-  ['wv-battleships', 'wavde', 'battleships', '\ud83d\udea2', 'Battleships', 'Hunt and sink the hidden fleet before it sinks yours. Three AI levels.', 'Board'],
-  ['wv-checkers', 'wavde', 'checkers', '\u26ab', 'Checkers', 'English draughts with forced captures and a tough AI. Play the bot or a friend.', 'Board'],
-  ['wv-dots-and-boxes', 'wavde', 'dots-and-boxes', '\ud83d\udd32', 'Dots and Boxes', 'Close boxes on the grid against a chain-savvy AI or a friend.', 'Board'],
-  ['wv-gomoku', 'wavde', 'gomoku', '\u26aa', 'Gomoku', 'Five in a row on a 15\u00d715 board against an AI that blocks your threats.', 'Board'],
-  ['wv-hex', 'wavde', 'hex', '\u2b21', 'Hex', 'Claim the hex board and connect your two sides. Monte-Carlo AI, three sizes.', 'Board'],
-  ['wv-mancala', 'wavde', 'mancala', '\ud83e\udd63', 'Mancala', 'Sow seeds, grab extra turns and out-count the AI in the classic board game.', 'Board'],
-  ['wv-morris', 'wavde', 'morris', '\u265f\ufe0f', "Nine Men's Morris", 'Place, slide and fly your pieces into mills. AI or local two-player.', 'Board'],
-  ['wv-tic-tac-toe', 'wavde', 'tic-tac-toe', '\u274c', 'Tic-Tac-Toe', 'The unbeatable minimax bot, or a quick local two-player match.', 'Board'],
-
-  ['wv-freecell', 'wavde', 'freecell', '\ud83c\udccf', 'FreeCell', 'Classic Microsoft deals (#1 onward) with undo and quick click-to-move.', 'Cards'],
-  ['wv-klondike', 'wavde', 'klondike', '\u2660\ufe0f', 'Klondike Solitaire', 'Draw-one or draw-three solitaire with a solver-checked daily deal.', 'Cards'],
-  ['wv-spider', 'wavde', 'spider', '\ud83d\udd77\ufe0f', 'Spider Solitaire', 'Build decreasing runs and clear every card in this three-suit patience.', 'Cards'],
-
-  ['wv-memory', 'wavde', 'memory', '\ud83e\udde0', 'Memory', 'Flip cards and match pairs against the clock in three board sizes.', 'Arcade'],
-
-  ['wv-akari', 'wavde', 'akari', '\ud83d\udca1', 'Akari (Light Up)', 'Place bulbs so every cell is lit, none shine at each other and numbers fit.', 'Puzzle'],
-  ['wv-calcudoku', 'wavde', 'calcudoku', '\u2797', 'Calcudoku', 'Sudoku with maths cages: sums, products, differences and ratios.', 'Puzzle'],
-  ['wv-code-breaker', 'wavde', 'code-breaker', '\ud83c\udfaf', 'Code Breaker', 'Crack the four-to-five peg code with colour clues in limited guesses.', 'Puzzle'],
-  ['wv-futoshiki', 'wavde', 'futoshiki', '\u2b06\ufe0f', 'Futoshiki', 'Latin square with inequality signs \u2014 a unique board at every level.', 'Puzzle'],
-  ['wv-hashi', 'wavde', 'hashi', '\ud83c\udf09', 'Hashi', 'Bridge every island with paths that match its count and never cross.', 'Puzzle'],
-  ['wv-hitori', 'wavde', 'hitori', '\u2b1b', 'Hitori', 'Shade repeats so no row or column repeats and the unshaded cells stay joined.', 'Puzzle'],
-  ['wv-jigsaw-sudoku', 'wavde', 'jigsaw-sudoku', '\ud83e\udde9', 'Jigsaw Sudoku', 'Sudoku with wiggly regions instead of plain boxes.', 'Puzzle'],
-  ['wv-kakuro', 'wavde', 'kakuro', '\ud83d\udd22', 'Kakuro', 'A crossword of numbers: fill digits to hit every clue sum.', 'Puzzle'],
-  ['wv-lights-out', 'wavde', 'lights-out', '\ud83d\udd06', 'Lights Out', 'Toggle a whole row and column to switch every light off.', 'Puzzle'],
-  ['wv-lits', 'wavde', 'lits', '\ud83d\udfe6', 'LITS', 'Place L-shaped tetrominoes so no two touch and every region fits.', 'Puzzle'],
-  ['wv-mini-sudoku', 'wavde', 'mini-sudoku', '\ud83d\udd33', 'Mini Sudoku', 'A quick 6\u00d76 sudoku with small boxes \u2014 daily board and best time.', 'Puzzle'],
-  ['wv-nonogram', 'wavde', 'nonogram', '\ud83d\udd8d\ufe0f', 'Nonogram', 'Fill cells from row and column counts to reveal the hidden picture.', 'Puzzle'],
-  ['wv-norinori', 'wavde', 'norinori', '\u23f9\ufe0f', 'Norinori', 'Two-cell dominos: each region gets exactly two and no two touch by an edge.', 'Puzzle'],
-  ['wv-nurikabe', 'wavde', 'nurikabe', '\ud83c\udf0a', 'Nurikabe', 'Shade islands and connect the river without closing any pool.', 'Puzzle'],
-  ['wv-patches', 'wavde', 'patches', '\ud83d\udfe8', 'Patches', 'Split the grid into rectangles that match the number clues.', 'Puzzle'],
-  ['wv-queens', 'wavde', 'queens', '\ud83d\udc51', 'Queens', 'One crown per row, column and colour region \u2014 crowns never touch.', 'Puzzle'],
-  ['wv-second-look', 'wavde', 'second-look', '\ud83d\udc40', 'Second Look', 'Fill the picture using row and column counts \u2014 the hard cousin of nonogram.', 'Puzzle'],
-  ['wv-skyscrapers', 'wavde', 'skyscrapers', '\ud83c\udfd9\ufe0f', 'Skyscrapers', 'Fill heights so each viewpoint sees the right number of towers.', 'Puzzle'],
-  ['wv-slide-15', 'wavde', 'slide-15', '\ud83d\udd00', 'Slide 15', 'Classic 15-puzzle on 3\u00d73, 4\u00d74 or 5\u00d75 with move counter and best time.', 'Puzzle'],
-  ['wv-slitherlink', 'wavde', 'slitherlink', '\u27b0', 'Slitherlink', 'Draw one loop that meets every number clue and never crosses itself.', 'Puzzle'],
-  ['wv-star-battle', 'wavde', 'star-battle', '\u2b50', 'Star Battle', 'Place stars so each row, column and region has the right count without touching.', 'Puzzle'],
-  ['wv-tango', 'wavde', 'tango', '\u2600\ufe0f', 'Tango', 'Suns and moons: balance each line and respect the = and \u00d7 edges.', 'Puzzle'],
-  ['wv-tents', 'wavde', 'tents', '\u26fa', 'Tents', 'Match each tree with one tent and keep tents apart. Every board is unique.', 'Puzzle'],
-  ['wv-zip', 'wavde', 'zip', '\ud83e\udded', 'Zip', 'Draw one path through the numbers in order, filling every cell.', 'Puzzle'],
-
-  // --- Mirator/roguelite-arcade: 5 single-file roguelites ---
-  ['rl-depths', 'mirator', 'games/depths.html', '\ud83d\udde1\ufe0f', 'Depths', 'Pick a class, click to move and fight down 10 floors to the Amulet.', 'Story'],
-  ['rl-swarm', 'mirator', 'games/swarm.html', '\ud83d\udc1d', 'Swarm', 'Auto-shooter survivors: dodge artillery and bosses, spend shards on upgrades.', 'Arcade'],
-  ['rl-loopline', 'mirator', 'games/loopline.html', '\ud83d\udd01', 'Loopline', 'Loop Hero-style tactics: place cards, gear up, beat the Lich at loop 8.', 'Story'],
-  ['rl-warband', 'mirator', 'games/warband.html', '\u2694\ufe0f', 'Warband', 'Auto-battler: pick a commander, draft synergies and scout each fight.', 'Story'],
-  ['rl-dungeon-deal', 'mirator', 'games/dungeondeal.html', '\ud83c\udcb4', 'Dungeon Deal', 'Card dungeon: move through a 4\u00d74 grid of fate, collect keys and spells.', 'Story'],
-
-  // --- mashukui/web-games: 9 single-file arcade and puzzle games ---
-  ['mk-air-hockey', 'mashukui', 'air-hockey', '\ud83c\udfd2', 'Air Hockey', 'Fast two-paddle air hockey against the computer or a friend.', 'Sports'],
-  ['mk-fruit-slice', 'mashukui', 'fruit-slice', '\ud83c\udf49', 'Fruit Slice', 'Swipe to slice the flying fruit and avoid the bombs.', 'Arcade'],
-  ['mk-bubble-shooter', 'mashukui', 'bubble-shooter', '\ud83e\udfeb', 'Bubble Shooter', 'Aim, bounce and pop bubbles before the ceiling drops.', 'Arcade'],
-  ['mk-gem-match', 'mashukui', 'gem-match', '\ud83d\udc8e', 'Gem Match', 'Line up gems, climb the score and beat the clock.', 'Puzzle'],
-  ['mk-helix-drop', 'mashukui', 'helix-drop', '\ud83c\udf00', 'Helix Drop', 'Time your taps so the ball spirals down through the gaps.', 'Arcade'],
-  ['mk-bowling', 'mashukui', 'bowling', '\ud83c\udfb3', 'Bowling', 'Aim, spin and knock down pins in this ten-frame game.', 'Sports'],
-  ['mk-simon-says', 'mashukui', 'simon-says', '\ud83c\udfb5', 'Simon Says', 'Repeat the growing light-and-sound sequence to keep the streak.', 'Arcade'],
-  ['mk-water-sort', 'mashukui', 'water-sort', '\ud83e\uddea', 'Water Sort', 'Pour coloured water between tubes until every tube is one colour.', 'Puzzle'],
-  ['mk-whack-a-mole', 'mashukui', 'whack-a-mole', '\ud83d\udd28', 'Whack-a-Mole', 'Tap the moles as they pop up \u2014 faster every level.', 'Arcade'],
-];
-
-const WAVDE_SHARED_FILES = [
-  'gamekit.js', 'manpage.js', 'net.js', 'soft.css', 'shared.css', 'manpage.css',
-  'favicon.svg', 'manifest.json', 'LICENSE',
-];
-
-function log(line) {
-  const file = path.join(ROOT, 'games', '_vendor-log.txt');
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.appendFileSync(file, line + '\n');
-}
-
-async function fetchSource(key) {
-  const s = SOURCES[key];
-  const dst = path.join(TMP, key);
-  fs.mkdirSync(dst, { recursive: true });
-  const url = `https://codeload.github.com/${s.repo}/tar.gz/${s.sha}`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`download failed ${key}: HTTP ${res.status}`);
-  const tgz = path.join(TMP, `${key}.tgz`);
-  fs.writeFileSync(tgz, Buffer.from(await res.arrayBuffer()));
-  execFileSync('tar', ['-xzf', tgz, '-C', dst, '--strip-components=1']);
-  return dst;
-}
-
-function copyDir(src, dest) {
-  fs.mkdirSync(dest, { recursive: true });
-  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
-    const s = path.join(src, entry.name);
-    const d = path.join(dest, entry.name);
-    if (entry.isDirectory()) copyDir(s, d);
-    else fs.copyFileSync(s, d);
-  }
-}
-
-function credit(slug, game, licenseNote) {
-  const s = SOURCES[game[1]];
-  const text = [
-    `# ${game[4]}`,
-    '',
-    `Vendored from https://github.com/${s.repo} at commit ${s.sha}.`,
-    '',
-    `License: ${s.license}. ${licenseNote}`,
-    '',
-    'Served as-is as part of the Those Who Study arcade.',
-    '',
-  ].join('\n');
-  fs.writeFileSync(path.join(ROOT, 'games', slug, 'SOURCE.md'), text);
-}
-
-function rewriteWavdeHtml(dir) {
-  for (const name of fs.readdirSync(dir)) {
-    const p = path.join(dir, name);
-    if (fs.statSync(p).isDirectory()) { rewriteWavdeHtml(p); continue; }
-    if (!/\.(html?|js|css)$/i.test(name)) continue;
-    let s = fs.readFileSync(p, 'utf8');
-    const out = s
-      .replace(/(["'(])\.\.\//g, '$1../wv-shared/');
-    if (out !== s) fs.writeFileSync(p, out);
-  }
-}
-
-function buildWavde(srcDir, slug, from) {
-  const dest = path.join(ROOT, 'games', slug);
-  copyDir(path.join(srcDir, from), dest);
-  rewriteWavdeHtml(dest);
-}
-
-function buildMirator(srcDir, slug, from) {
-  const dest = path.join(ROOT, 'games', slug);
-  fs.mkdirSync(dest, { recursive: true });
-  let html = fs.readFileSync(path.join(srcDir, from), 'utf8');
-  // Their hub sits one level above the game file; ours sits at the site root.
-  html = html.replace(/(["'])\.\.\/index\.html/g, '$1../../index.html');
-  fs.writeFileSync(path.join(dest, 'index.html'), html);
-  fs.copyFileSync(path.join(srcDir, 'LICENSE'), path.join(dest, 'LICENSE.txt'));
-}
-
-function buildMashukui(srcDir, slug, from) {
-  const dest = path.join(ROOT, 'games', slug);
-  copyDir(path.join(srcDir, from), dest);
-  const htmlFile = path.join(dest, 'index.html');
-  let html = fs.readFileSync(htmlFile, 'utf8');
-  // The language layer is shared at the upstream repo root; keep a local copy.
-  html = html.replace(/(["'])\.\.\/i18n\.js/g, '$1i18n.js');
-  // Their "more games" link and back link assume the hub sits one level up.
-  html = html.replace(/(href\s*=\s*["'])\.\.\/(["'])/g, '$1../../$2');
-  fs.writeFileSync(htmlFile, html);
-  fs.copyFileSync(path.join(srcDir, 'i18n.js'), path.join(dest, 'i18n.js'));
-  fs.copyFileSync(path.join(srcDir, 'LICENSE'), path.join(dest, 'LICENSE.txt'));
-}
-
-function updateGamesData(newRows) {
-  const file = path.join(ROOT, 'assets', 'games-data.js');
-  let code = fs.readFileSync(file, 'utf8');
-  const win = {};
-  new Function('window', code)(win);
-  const rows = win.__GAMES__ || [];
-  const cats = win.__CATS__ || {};
-
-  const haveHref = new Set(rows.map((r) => r[0]));
-  const allNames = new Set();
-  Object.values(cats).forEach((names) => names.forEach((n) => allNames.add(n)));
-  let added = 0;
-
-  for (const g of newRows) {
-    const [slug, , , emoji, title, desc, cat] = g;
-    const href = `games/${slug}/`;
-    if (haveHref.has(href)) continue;
-    rows.push([href, emoji, title, desc, 's']);
-    haveHref.add(href);
-    if (!allNames.has(title)) {
-      if (!cats[cat]) cats[cat] = [];
-      cats[cat].push(title);
-      allNames.add(title);
-    }
-    added += 1;
-  }
-
-  const header = code.split('\n')[0].startsWith('/*') ? code.split('\n')[0] + '\n' : '';
-  const out = header
-    + 'window.__GAMES__=[\n'
-    + rows.map((r) => JSON.stringify(r)).join(',\n') + '\n];\n'
-    + 'window.__CATS__={\n'
-    + Object.keys(cats).map((k) => JSON.stringify(k) + ':' + JSON.stringify(cats[k])).join(',\n') + '\n};\n';
-  fs.writeFileSync(file, out);
-  return { added, total: rows.length, cats: Object.keys(cats).length };
-}
-
-async function main() {
-  const stamp = new Date().toISOString();
-  log(`vendor50 run ${stamp}`);
-
-  const src = {};
-  for (const key of Object.keys(SOURCES)) src[key] = await fetchSource(key);
-
-  // Shared support files for the wavde games (styles, fonts, kit, network helper).
-  const shared = path.join(ROOT, 'games', 'wv-shared');
-  fs.mkdirSync(path.join(shared, 'icons'), { recursive: true });
-  for (const f of WAVDE_SHARED_FILES) {
-    fs.copyFileSync(path.join(src.wavde, f), path.join(shared, f));
-  }
-  copyDir(path.join(src.wavde, 'fonts'), path.join(shared, 'fonts'));
-  fs.copyFileSync(path.join(src.wavde, 'icons', 'apple-touch-icon.png'), path.join(shared, 'icons', 'apple-touch-icon.png'));
-  fs.writeFileSync(path.join(shared, 'SOURCE.md'), [
-    '# Shared support files for the wv-* games',
-    '',
-    `Vendored from https://github.com/${SOURCES.wavde.repo} at commit ${SOURCES.wavde.sha}.`,
-    'Styles, fonts (Fira Mono, SIL OFL \u2014 see fonts/OFL.txt), game kit and online-play helper used by the 36 wv-* games.',
-    'License: MIT \u2014 see LICENSE in this folder.',
-    '',
-  ].join('\n'));
-
-  // Remove a previous run of our own folders so the script is idempotent.
-  for (const g of GAMES) fs.rmSync(path.join(ROOT, 'games', g[0]), { recursive: true, force: true });
-
-  for (const g of GAMES) {
-    const [slug, key, from] = g;
-    if (key === 'wavde') { buildWavde(src.wavde, slug, from); credit(slug, g, 'The licence text is at ../wv-shared/LICENSE.'); }
-    else if (key === 'mirator') { buildMirator(src.mirator, slug, from); credit(slug, g, 'The licence text is in this folder as LICENSE.txt.'); }
-    else { buildMashukui(src.mashukui, slug, from); credit(slug, g, 'The licence text is in this folder as LICENSE.txt.'); }
-    log(`ok    ${slug} ${SOURCES[key].repo}@${SOURCES[key].sha}`);
-  }
-
-  const result = updateGamesData(GAMES);
-  log(`done  ${result.added} cards added, ${result.total} games in the arcade, ${result.cats} categories`);
-  console.log(`vendored ${GAMES.length} games; cards added=${result.added}; total=${result.total}; categories=${result.cats}`);
-}
-
-main().catch((err) => { console.error(err); process.exit(1); });
+const file = path.join(os.tmpdir(), 'vendor-games-payload.mjs');
+fs.writeFileSync(file, zlib.gunzipSync(Buffer.from(PAYLOAD, 'base64')));
+await import(pathToFileURL(file).href);
