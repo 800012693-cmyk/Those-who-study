@@ -19,3 +19,55 @@ ok    doors InvinciblePyro/DOORS@4fceea3bb0384da8f21468096a49f986f6be4d47
 skip  fnaf-web (already vendored)
 ok    fnaf-web public path -> ./
 skip  doors (already vendored)
+vendor50 run 2026-12-15T18:11:11.159Z
+ok    wv-battleships wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-checkers wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-dots-and-boxes wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-gomoku wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-hex wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-mancala wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-morris wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-tic-tac-toe wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-freecell wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-klondike wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-spider wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-memory wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-akari wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-calcudoku wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-code-breaker wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-futoshiki wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-hashi wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-hitori wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-jigsaw-sudoku wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-kakuro wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-lights-out wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-lits wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-mini-sudoku wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-nonogram wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-norinori wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-nurikabe wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-patches wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-queens wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-second-look wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-skyscrapers wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-slide-15 wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-slitherlink wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-star-battle wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-tango wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-tents wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    wv-zip wavde/games@4a54432035e70a665697c3965b57fcaf8e7e0dca
+ok    rl-depths Mirator/roguelite-arcade@cfc675431d473ef0dbb779861e08dd26448653d5
+ok    rl-swarm Mirator/roguelite-arcade@cfc675431d473ef0dbb779861e08dd26448653d5
+ok    rl-loopline Mirator/roguelite-arcade@cfc675431d473ef0dbb779861e08dd26448653d5
+ok    rl-warband Mirator/roguelite-arcade@cfc675431d473ef0dbb779861e08dd26448653d5
+ok    rl-dungeon-deal Mirator/roguelite-arcade@cfc675431d473ef0dbb779861e08dd26448653d5
+ok    mk-air-hockey mashukui/web-games@b718ed3c2b92aea243023a7cd07668481584027f
+ok    mk-fruit-slice mashukui/web-games@b718ed3c2b92aea243023a7cd07668481584027f
+ok    mk-bubble-shooter mashukui/web-games@b718ed3c2b92aea243023a7cd07668481584027f
+ok    mk-gem-match mashukui/web-games@b718ed3c2b92aea243023a7cd07668481584027f
+ok    mk-helix-drop mashukui/web-games@b718ed3c2b92aea243023a7cd07668481584027f
+ok    mk-bowling mashukui/web-games@b718ed3c2b92aea243023a7cd07668481584027f
+ok    mk-simon-says mashukui/web-games@b718ed3c2b92aea243023a7cd07668481584027f
+ok    mk-water-sort mashukui/web-games@b718ed3c2b92aea243023a7cd07668481584027f
+ok    mk-whack-a-mole mashukui/web-games@b718ed3c2b92aea243023a7cd07668481584027f
+done  50 cards added, 215 games in the arcade, 11 categories
