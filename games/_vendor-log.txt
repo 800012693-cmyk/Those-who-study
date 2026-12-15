@@ -71,3 +71,36 @@ ok    mk-simon-says mashukui/web-games@b718ed3c2b92aea243023a7cd07668481584027f
 ok    mk-water-sort mashukui/web-games@b718ed3c2b92aea243023a7cd07668481584027f
 ok    mk-whack-a-mole mashukui/web-games@b718ed3c2b92aea243023a7cd07668481584027f
 done  50 cards added, 215 games in the arcade, 11 categories
+classic vendor run 2026-12-15T23:26:33.914Z
+ok    retro-racer jakesgordon/javascript-racer@3e8a060b5900755db27f899612a74a77427c853e
+ok    bomberman MattSkala/html5-bombergirl@0044a17d794bbfe05841a04328ccfd07146cb1b7
+ok    super-mario reruns/mario@08074829a16830051143339ea05b5082a5c43b2f
+ok    lemmings trufae/fxos-app-lemmings@2d5f901edbce2afbd53c6b59755d120a93c6d8ca
+ok    jezzball tassaron/jezzball-transgender@265c9778d0b49c070841fa7203e11ae293be9cec
+ok    tron-light-cycles erichlof/3dLightCycles@dc9062090f3073883c2e54a4b79eb210dfe2aad2
+ok    samegame gre/same-game-gravity@8fc4b57a2204f2a3e06b945214603d16b9675a9b
+ok    skifree basicallydan/skifree.js@a812f944f7420ab53374b6b983ef3eb54f8a26ce
+ok    battle-city newagebegins/BattleCity@a1b1741782dcf23fc814e9a7abc5f383900b2cda
+ok    tower-defense oldj/html5-tower-defense@e3e009c7673121e98d6ff02c85fb442c774b6391
+ok    qbert alainsmet/qbert@d4261847ae88937d91bdd42a7c0e253bf231ae54
+ok    bubble-bobble adriennedomingus/bubble_bobble@432b619397d8577c3300674c68818365daaca029
+ok    missile-command andymason/Missile-Command-JavaScript-Clone@d82cabdfd73cd60fa46bea98075663c8719ac5df
+ok    pool henshmi/Classic-Pool-Game@f60e9b824648faabe1d931e9116b20333559da2a
+ok    simon dbchristopher/HTML5-Simon-Says@9333ef879deaae0f70324168027dfa6cd7f1f5b1
+ok    memory-match mmenavas/memory-game@7da33da0286588f5a4770a8f6ddab7ea20f28090
+ok    sudoku andreynering/sudoku@f8a58fcdcf15d1594850a3021d74f17795b0a4bf
+ok    checkers codethejason/checkers@1612d4dbc1d44895d8ca7e3e77bfecba8cc7dab4
+ok    tic-tac-toe ramazancetinkaya/tictactoe@df1837f5bd76d963f95328644b832daffd602895
+ok    hangman apache2op/HangmanJS@f243d3ce9d80554fbd105ff908ab11e3bb6ab4b3
+ok    word-search lizhineng/word-search-game@6f2282ca7c13fdb43f21e8f52ac20235ff7e4ded
+ok    shape-crush dgatewood/ShapeCrush@045e9f2b56e30faf51581bcc9be449d57b943faf
+ok    lights-out sepandhaghighi/lightsout@9eefd0aeb6c301d4a0b2697be8ae4156260d48e4
+ok    solitaire gcedo/react-solitaire@44035db7a952f4927ad13978c632f26635ee343b
+ok    mastermind sztamas/mastermind@ef4023461a124bf6b1776fc69dad0d53e1ee600e
+ok    breaklock maxwellito/breaklock@8318e0ae07c2bc3608fd388bccf7c982e29d0370
+ok    bubble-shooter rembound/Bubble-Shooter-HTML5@2e62806ef5d7471f77566bc1cf6f2ac17a584c4d
+ok    arkanoid budnix/ball-and-wall@447698ba81e70c85a2dd3d9605b0c8966a6366cc
+ok    darts raulr/darts@6e8ebc4abaee16cb6f56335a1ad5f5f67ee6810f
+ok    wordle WebDevSimplified/wordle-clone@b12c2df422d2393b156600d2536a20f4c824af32
+ok    frogger zakhttp/super-mario-frogger@98ee22ef686c4ae9f0b099dec71a5415eec13359
+done  removed 50 old cards, added 31 classic cards, 196 games total, 11 categories
