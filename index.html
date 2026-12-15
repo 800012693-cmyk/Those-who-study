@@ -20,17 +20,17 @@
 (function () {
   try {
     var stored = localStorage.getItem('tws-theme');
-    var dark = stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var dark = stored ? stored === 'dark' : !window.matchMedia('(prefers-color-scheme: light)').matches;
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     var meta = document.getElementById('theme-color');
-    if (meta) meta.setAttribute('content', dark ? '#0f1214' : '#f6f4ef');
+    if (meta) meta.setAttribute('content', dark ? '#07070f' : '#f3f1fc');
   } catch (e) {
-    document.documentElement.setAttribute('data-theme', 'light');
+    document.documentElement.setAttribute('data-theme', 'dark');
   }
 })();
 </script>
-<link rel="stylesheet" href="assets/hub.css?v=20261209">
-<link rel="stylesheet" href="assets/nav.css?v=20261209">
+<link rel="stylesheet" href="assets/hub.css?v=20261215">
+<link rel="stylesheet" href="assets/nav.css?v=20261215">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Those Who Study","url":"https://800012693-cmyk.github.io/Those-who-study/","description":"AP Calculus AB/BC study hub with unit notes and a browser arcade."},{"@type":"Course","name":"AP Calculus AB/BC","description":"Unit-by-unit AP Calculus AB and BC notes covering limits, differentiation, applications of derivatives, integration, differential equations and series.","url":"https://sites.google.com/view/calculusabbcf/home","educationalLevel":"Advanced Placement","inLanguage":"en","provider":{"@type":"EducationalOrganization","name":"Those Who Study","sameAs":"https://sites.google.com/view/calculusabbcf/home"}}]}
 </script>
