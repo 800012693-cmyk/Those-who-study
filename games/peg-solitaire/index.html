@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Peg Solitaire</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="css/styles.css" />
+</head>
+<body>
+    <div class="container">
+        <h1>Peg Solitaire</h1>
+        <div class="container-left pull-left relative">
+            <div class="options-panel pull-left">
+                <button class="restart-game" onclick="PegSolitaire.restartGame()">Restart game</button>
+                <div class="stat-counter relative">
+                    <div>Moves:</div>
+                    <div class="counter"><strong id="totalMovements">0</strong></div>
+                </div>
+                <div class="stat-counter relative">
+                    <div>Score:</div>
+                    <div class="counter"><strong id="totalPoints">0</strong></div>
+                    <div class="streak absolute" id="streak">x2</div>
+                </div>
+            </div>
+            <div id="message" class="absolute"></div>
+            <div id="boardContainer" class="pull-left relative"></div>
+        </div>
+        <div class="container-right pull-right">
+            <div class="instructions">
+                <h2>How to play</h2>
+                <ul>
+                    <li>1) Click the peg you want to move.</li>
+                    <li>2) Click the empty spot to jump it to. The jumped peg is removed.</li>
+                <li>3) Keep jumping until only one peg is left.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- JS -->
+    <script type="text/javascript" src="js/helper.js"></script>
+    <script type="text/javascript" src="js/app.js"></script>
+</body>
+</html>

@@ -104,3 +104,13 @@ ok    darts raulr/darts@6e8ebc4abaee16cb6f56335a1ad5f5f67ee6810f
 ok    wordle WebDevSimplified/wordle-clone@b12c2df422d2393b156600d2536a20f4c824af32
 ok    frogger zakhttp/super-mario-frogger@98ee22ef686c4ae9f0b099dec71a5415eec13359
 done  removed 50 old cards, added 31 classic cards, 196 games total, 11 categories
+fun vendor run 2026-12-17T19:41:51.578Z
+ok    spider-solitaire 549763551/spider-solitaire@44fb6ed483b04c0fdd0a7c378f86cb4734c84cb3
+ok    puyo-puyo sergiss/puyo-puyo@443137de379cb29f46b3c10c69c7d9f4b0a989e8
+ok    15-puzzle imshubhamsingh/15-puzzle@e016ad30a9560d2450618a99e9e5b218123f50ae
+ok    peg-solitaire ggades/peg-solitaire@9b88a0b1f203119dd2a4d1132cc046c64a69679c
+ok    air-hockey MortimerGoro/AirHockeyWebGL@9ad9bf421c2787a0b4a4cca2e7c12772f099ff68
+ok    astray wwwtyro/Astray@d3c4f61f2cbbe35752fbfa205f85a41d7f9fe0f0
+ok    q1k3 phoboslab/q1k3@8ee934856c3f5de3c584724b9dd554314a911694
+ok    1945-strike-front awais7x9/1945-air-force@0a59aec3188ea9d127f7d855936a93e7579ee445
+done  added 8 fun cards, 205 games total, 12 categories

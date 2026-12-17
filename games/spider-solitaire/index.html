@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Spider Solitaire</title>
+<meta name="description" content="Classic Spider Solitaire: 1, 2 or 4 suits, drag or tap to move, undo, hints, auto-clear and auto-save. No install needed.">
+<meta name="theme-color" content="#08251d">
+<meta property="og:title" content="Spider Solitaire">
+<meta property="og:description" content="Classic Spider Solitaire: 1, 2 or 4 suits, drag or tap to move, undo, hints, auto-clear and auto-save.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">♠</span>
+      <span class="brand-text">
+        <strong>Spider Solitaire</strong>
+        <small>SPIDER SOLITAIRE</small>
+      </span>
+    </div>
+
+    <dl class="stats">
+      <div class="stat"><dt>Score</dt><dd id="statScore">500</dd></div>
+      <div class="stat"><dt>Moves</dt><dd id="statMoves">0</dd></div>
+      <div class="stat"><dt>Time</dt><dd id="statTime">00:00</dd></div>
+      <div class="stat"><dt>Progress</dt><dd id="statProgress">0 / 8</dd></div>
+    </dl>
+
+    <nav class="actions" aria-label="Toolbar">
+      <button class="btn" id="btnRules" type="button">Rules</button>
+      <button class="btn" id="btnHint" type="button">Hint<kbd>H</kbd></button>
+      <button class="btn" id="btnUndo" type="button">Undo<kbd>U</kbd></button>
+      <button class="btn" id="btnAuto" type="button">Auto</button>
+      <button class="btn icon" id="btnSound" type="button" aria-pressed="true" title="Sound" aria-label="Sound on or off">♪</button>
+      <button class="btn primary" id="btnNew" type="button">New Game</button>
+    </nav>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="columns" id="columns" aria-hidden="true"></div>
+    <div class="dock" id="dock" aria-hidden="true">
+      <span class="dock-label done-label">Done</span>
+      <span class="dock-label stock-label">Stock</span>
+    </div>
+    <div class="card-layer" id="cardLayer"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer class="bottombar">
+    <span class="hintbar" id="hintbar">Drag a run of cards, or tap to select it and tap a column to move it. Double-click to play automatically.</span>
+    <span class="signature">MIT Licensed · plain HTML, no dependencies</span>
+  </footer>
+</div>
+
+<dialog class="modal" id="dlgNew">
+  <form method="dialog" class="modal-body">
+    <h2>New Game</h2>
+    <p class="muted">Pick how many suits to use. More suits means fewer cards can stack on each other, so it is harder.</p>
+    <div class="difficulty" id="difficultyPicker">
+      <button type="button" class="diff" data-difficulty="1">
+        <span class="diff-suits red-black">♠</span>
+        <strong>1 Suit</strong>
+        <em>Easy</em>
+      </button>
+      <button type="button" class="diff" data-difficulty="2">
+        <span class="diff-suits"><b>♠</b><b class="red">♥</b></span>
+        <strong>2 Suits</strong>
+        <em>Medium</em>
+      </button>
+      <button type="button" class="diff" data-difficulty="4">
+        <span class="diff-suits"><b>♠</b><b class="red">♥</b><b class="red">♦</b><b>♣</b></span>
+        <strong>4 Suits</strong>
+        <em>Hard</em>
+      </button>
+    </div>
+    <p class="muted small">Your progress is saved automatically, so you can pick up where you left off.</p>
+    <div class="modal-foot">
+      <button class="btn" value="cancel" type="submit">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="modal" id="dlgWin">
+  <div class="modal-body win-body">
+    <div class="win-badge" aria-hidden="true">♠</div>
+    <h2>You win!</h2>
+    <p class="muted" id="winSummary"></p>
+    <dl class="win-stats" id="winStats"></dl>
+    <div class="modal-foot">
+      <button class="btn" id="btnWinClose" type="button">View board</button>
+      <button class="btn primary" id="btnWinNew" type="button">Play again</button>
+    </div>
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+  </div>
+</dialog>
+
+<dialog class="modal" id="dlgRules">
+  <form method="dialog" class="modal-body">
+    <h2>How to play</h2>
+    <ol class="rules">
+      <li>Two decks (104 cards) are dealt into 10 columns: 4 columns of 6 cards and 6 columns of 5 cards. Only the top card of each column is face up.</li>
+      <li>Tap the stock pile at the bottom right to deal one face-up card to every column. You can deal 5 times. You cannot deal while a column is empty.</li>
+      <li>You can only move a group of cards that are <b>the same suit and count down in order</b>. Drop it on a card one rank higher, or on an empty column.</li>
+      <li>A full same-suit run from King down to Ace is cleared automatically and counts as Done. Clear all 8 runs to win.</li>
+      <li>Each move costs 1 point and each cleared run gains 100 points. You start with 500 points. Undo also uses a move.</li>
+    </ol>
+    <div class="modal-foot">
+      <button class="btn primary" value="ok" type="submit">Got it</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="js/game.js" defer></script>
+<script src="js/sound.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
