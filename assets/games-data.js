@@ -195,7 +195,8 @@ window.__GAMES__=[
 ["games/arkanoid/","🟦","Arkanoid","Bounce the ball, break every brick and collect the falling power-ups.","s"],
 ["games/darts/","🎯","Darts","Throw darts at the board and chase a high score in this classic pub game.","s"],
 ["games/wordle/","🟩","Wordle","Guess the five-letter word in six tries. Green means right spot, yellow means wrong spot.","s"],
-["games/frogger/","🐸","Frogger","Get across the road and the river. Dodge the cars, ride the logs and reach the goal.","s"]
+["games/frogger/","🐸","Frogger","Get across the road and the river. Dodge the cars, ride the logs and reach the goal.","s"],
+["games/eaglercraft/","⛏️","Eaglercraft","Minecraft 1.8 right in your browser. Mine, build and survive on your own or join a shared world.","s"]
 ];
 window.__CATS__={
 "2-player":["Getaway Shootout","Boxhead 2Play","Rooftop Snipers","Fireboy & Watergirl","Bad Ice Cream","Tank Trouble 2","Basket Random","Boxing Random","Volley Random","12 Mini Battles","Basketball Stars","Basket Bros","Just Fall","Bad Ice Cream 2","Bad Ice Cream 3","Tube Jumpers"],
@@ -208,5 +209,6 @@ window.__CATS__={
 "Potato fork":["1v1.lol","8 Ball Pool","Amazing Rope Police","A Small World Cup","Block Blast","Chess","ClassiCube","Crazy Cattle 3D","Dadish","Dadish 2","Dadish 3","Drift Boss","Five Nights at Freddy's","Five Nights at Freddy's 2","Five Nights at Freddy's 3","Five Nights at Freddy's 4","Friday Night Funkin'","Football Bros","House of Hazards","Murder","Paper.io 2","Retro Bowl College","Sandboxels","SUPERHOT","Super Mario 64","Time Shooter SWAT","Undertale","Undertale Yellow","World's Hardest Game","Yet Another World"],
 "External":["Friendly Potato — 59 games","AP Calculus AB/BC notes","Wilderness ASMR"],
 "Board":["Checkers","Tic-Tac-Toe","Mastermind"],
-"Cards":["Solitaire"]
+"Cards":["Solitaire"],
+"Sandbox":["Eaglercraft"]
 };
