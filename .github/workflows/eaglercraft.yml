@@ -1,0 +1,42 @@
+name: add self-hosted Eaglercraft
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/eaglercraft/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: add-eaglercraft
+  cancel-in-progress: false
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch the official Eaglercraft offline client
+        run: node .github/eaglercraft/add-eaglercraft.mjs
+
+      - name: Commit the game
+        shell: bash
+        run: |
+          set -uo pipefail
+          git config user.name "arcade-bot"
+          git config user.email "arcade-bot@users.noreply.github.com"
+          git add -A games/eaglercraft assets/games-data.js
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -q -m "Add self-hosted Eaglercraft (Minecraft 1.8 in the browser)"
+          git push origin HEAD:main
