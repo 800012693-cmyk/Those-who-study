@@ -1,0 +1,43 @@
+name: Getaway Shootout v1.2.3 (newer maps)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/getaway/**'
+      - '.github/workflows/getaway-v123.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: getaway-v123
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch the v1.2.3 Poki build and install it
+        run: node .github/getaway/update.mjs
+
+      - name: Commit the update
+        shell: bash
+        run: |
+          set -uo pipefail
+          git config user.name "arcade-bot"
+          git config user.email "arcade-bot@users.noreply.github.com"
+          git add -A games/getaway-shootout2 assets/games-data.js
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -q -m "Getaway Shootout: remove old Poki build and add v1.2.3 build files (newer maps)"
+          git push origin HEAD:main
