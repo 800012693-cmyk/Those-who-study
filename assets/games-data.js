@@ -26,7 +26,7 @@ window.__GAMES__=[
 ["games/drive-mad/","🚗","Drive Mad","Stunt driving where every level is one bad angle away from a crash.",""],
 ["eggy-car.html","🥚","Eggy Car","Drive an egg uphill without cracking it. Harder than it sounds.",""],
 ["flood-runner-4.html","🌊","Flood Runner 4","Outrun the rising water across rooftops and collapsing platforms.",""],
-["games/getaway-shootout2/","🔫","Getaway Shootout Self-hosted","Two-player chaotic race-and-shoot sprint to the exit. WASD vs arrows.","s"],
+["games/getaway-shootout2/","🔫","Getaway Shootout Self-hosted","Two-player chaotic race-and-shoot sprint to the exit. WASD vs arrows. Includes the Plane, Launch Pad, Moon and Time Trial maps.","s"],
 ["games/moto-x3m/","🏍️","Moto X3M Self-hosted","Time-trial bike stunts over deadly obstacle courses. Arrows to ride, flips cut seconds.","s"],
 ["games/snake/","🐍","Snake Self-hosted","The juicy remake: glowing speed-up snake, golden bonus apples, eye-tracking head.","s"],
 ["games/google-snake/","🐍","Google Snake Self-hosted","The real Google Doodle snake, mirrored locally — green guy, big apple, apple counter.","s"],
